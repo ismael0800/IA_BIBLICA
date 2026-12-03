@@ -1,0 +1,7 @@
+services:
+  ia-biblica:
+    build: .
+    container_name: ia-biblica-minigpt
+    ports:
+      - "8000:8000"
+    restart: unless-stopped

@@ -1,0 +1,1032 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Super Tutorial — IA de Nicho do Zero</title><style>
+:root{--bg:#08111f;--panel:#0e1b2e;--panel2:#13233a;--line:#263d5e;--text:#e8f0fb;--muted:#9db0c8;--accent:#78d7ff;--accent2:#a9ffcb;--warn:#ffd27a;--danger:#ff9da7;--code:#07101c;--shadow:0 22px 65px rgba(0,0,0,.24)}
+*{box-sizing:border-box} html{scroll-behavior:smooth} body{margin:0;background:linear-gradient(135deg,#07101d 0%,#0b1628 48%,#0a1423 100%);color:var(--text);font:16px/1.65 Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+a{color:var(--accent);text-decoration:none} a:hover{text-decoration:underline}.shell{display:grid;grid-template-columns:310px minmax(0,1fr);min-height:100vh}.sidebar{position:sticky;top:0;height:100vh;overflow:auto;padding:22px 18px;border-right:1px solid var(--line);background:rgba(6,14,26,.94);backdrop-filter:blur(16px)}.brand{padding:10px 10px 20px;border-bottom:1px solid var(--line);margin-bottom:14px}.brand small{display:block;color:var(--accent2);text-transform:uppercase;letter-spacing:.16em;font-weight:800}.brand h1{font-size:20px;line-height:1.2;margin:8px 0 8px}.brand p{font-size:13px;color:var(--muted);margin:0}.progressbar{height:8px;background:#14233a;border-radius:999px;overflow:hidden;margin:13px 0 6px}.progressbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--accent2));transition:.2s}.progressmeta{font-size:12px;color:var(--muted)}.navgroup{margin:18px 0}.navgroup b{display:block;margin:0 8px 6px;color:#d9e6f5;font-size:12px;text-transform:uppercase;letter-spacing:.12em}.navgroup a{display:block;padding:7px 9px;border-radius:9px;color:var(--muted);font-size:13px}.navgroup a:hover,.navgroup a.active{background:#11223a;color:#fff;text-decoration:none}.content{min-width:0}.hero{padding:68px clamp(24px,6vw,90px) 54px;border-bottom:1px solid var(--line);background:radial-gradient(circle at 78% 24%,rgba(120,215,255,.16),transparent 34%),radial-gradient(circle at 12% 0%,rgba(169,255,203,.12),transparent 30%)}.badge{display:inline-block;border:1px solid #36577b;color:var(--accent2);background:#0d2031;padding:6px 10px;border-radius:999px;font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.1em}.hero h1{font-size:clamp(38px,6vw,72px);line-height:1.02;max-width:1050px;margin:16px 0 20px;letter-spacing:-.035em}.hero .sub{max-width:950px;color:#bdcce0;font-size:20px}.herogrid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:34px}.metric{background:rgba(15,29,49,.72);border:1px solid var(--line);padding:18px;border-radius:18px}.metric strong{font-size:25px;display:block;color:#fff}.metric span{font-size:13px;color:var(--muted)}.chapter{padding:54px clamp(24px,6vw,90px);border-bottom:1px solid var(--line);max-width:1450px}.eyebrow{font-weight:900;color:var(--accent2);text-transform:uppercase;letter-spacing:.14em;font-size:12px}.chapter h2{font-size:clamp(30px,4vw,48px);line-height:1.12;margin:6px 0 13px}.chapter h3{font-size:24px;margin-top:34px;margin-bottom:10px}.chapter h4{font-size:18px;margin:25px 0 8px}.lead{font-size:19px;color:#bdcce0;max-width:1000px}.grid2,.grid3,.grid4{display:grid;gap:16px;margin:22px 0}.grid2{grid-template-columns:repeat(2,minmax(0,1fr))}.grid3{grid-template-columns:repeat(3,minmax(0,1fr))}.grid4{grid-template-columns:repeat(4,minmax(0,1fr))}.card{background:linear-gradient(180deg,rgba(20,37,61,.9),rgba(12,26,44,.9));border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:var(--shadow)}.card h3,.card h4{margin-top:0}.card p:last-child{margin-bottom:0}.tag{display:inline-block;font-size:11px;padding:4px 8px;border-radius:999px;background:#18314c;color:#bfefff;margin:2px}.callout{border-left:4px solid var(--accent);padding:16px 18px;background:#0d2033;border-radius:0 14px 14px 0;margin:22px 0}.callout strong{display:block;margin-bottom:5px}.callout.warn{border-color:var(--warn);background:#2a2317}.callout.danger{border-color:var(--danger);background:#2a171d}.callout.ok{border-color:var(--accent2);background:#11271f}.callout div{color:#c7d4e5}.codebox{border:1px solid #223a5a;border-radius:14px;overflow:hidden;background:var(--code);margin:16px 0 24px}.codehead{display:flex;justify-content:space-between;align-items:center;padding:8px 12px;background:#0e1c2e;border-bottom:1px solid #203651;font-size:12px;color:#91a8c5;text-transform:uppercase;letter-spacing:.1em}.copy{border:1px solid #355576;background:#10253d;color:#d6e9ff;border-radius:8px;padding:5px 10px;cursor:pointer}.copy:hover{background:#173451}pre{margin:0;padding:18px;overflow:auto;font:13px/1.55 "Cascadia Code","SFMono-Regular",Consolas,monospace;color:#d7e8ff}table{width:100%;border-collapse:collapse;margin:22px 0;background:rgba(9,20,34,.56);border-radius:14px;overflow:hidden}th,td{border:1px solid var(--line);padding:11px 12px;text-align:left;vertical-align:top}th{background:#13263e;color:#fff}.flow{display:flex;gap:8px;align-items:stretch;flex-wrap:wrap;margin:20px 0}.flow .node{flex:1 1 130px;border:1px solid #315276;background:#10223a;border-radius:14px;padding:14px;text-align:center;font-weight:800}.flow .arrow{display:grid;place-items:center;color:var(--accent);font-size:23px}.checkpoint{border:1px solid #315f56;background:#0e241f;border-radius:18px;padding:18px;margin:26px 0}.checkpoint h4{margin:0 0 10px;color:var(--accent2)}.check{display:flex;gap:10px;align-items:flex-start;margin:9px 0;color:#c9d9e9}.check input{margin-top:6px;accent-color:#70efba}.timeline{position:relative;margin:25px 0;padding-left:28px}.timeline:before{content:"";position:absolute;left:8px;top:6px;bottom:6px;width:2px;background:#2d4c70}.week{position:relative;padding:0 0 24px}.week:before{content:"";position:absolute;left:-26px;top:6px;width:14px;height:14px;border-radius:50%;background:var(--accent2);box-shadow:0 0 0 5px #102236}.week strong{font-size:18px}.week p{margin:4px 0;color:#b7c7db}.formula{font-family:"Cambria Math","Times New Roman",serif;font-size:21px;padding:15px 18px;background:#101e31;border:1px solid #2a4667;border-radius:14px;text-align:center;margin:16px 0}.mini{font-size:13px;color:var(--muted)}.rubric td:nth-child(2){width:90px;text-align:center;font-weight:800}.tocnote{padding:15px;border-radius:14px;background:#0e1d31;border:1px dashed #335678;color:#bdd0e6}.footer{padding:40px clamp(24px,6vw,90px) 70px;color:#97aac3}.pillrow{display:flex;flex-wrap:wrap;gap:7px;margin:15px 0}.kbd{font-family:monospace;border:1px solid #38516f;background:#122238;padding:1px 6px;border-radius:6px}.tree{white-space:pre;font-family:monospace;background:#07101c;border:1px solid #203651;padding:18px;border-radius:14px;overflow:auto;color:#d7e8ff}.dangertext{color:#ffbbc2}.oktext{color:#a9ffcb}.printonly{display:none}
+.project-tools{margin-top:22px;padding:18px;border:1px solid var(--line);border-radius:18px;background:rgba(10,26,44,.82)}.project-tools h3{margin:0 0 6px;font-size:18px}.project-tools p{margin:0 0 14px;color:#b8c8dc}.toolgrid{display:grid;grid-template-columns:minmax(220px,1fr) minmax(220px,1fr);gap:12px;margin:12px 0}.field label{display:block;font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.08em;color:#9fb3cb;margin-bottom:5px}.field input,.workspace textarea{width:100%;border:1px solid #355576;background:#09182a;color:#edf5ff;border-radius:10px;padding:11px 12px;font:inherit}.field input:focus,.workspace textarea:focus{outline:2px solid rgba(120,215,255,.25);border-color:var(--accent)}.toolactions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.toolbtn{border:1px solid #355576;background:#10253d;color:#e4f1ff;border-radius:10px;padding:9px 12px;cursor:pointer;font-weight:750}.toolbtn:hover{background:#173451}.toolbtn.primary{background:#164f5c;border-color:#2d8290}.toolbtn.danger{background:#351d26;border-color:#72404e}.save-status{font-size:12px;color:var(--muted);margin-top:10px}.workspace{margin:30px 0 0;border:1px dashed #3b5e82;background:rgba(8,24,41,.72);border-radius:16px;padding:17px}.workspace h4{margin:0 0 5px!important;color:#c8eaff}.workspace p{margin:0 0 10px;color:#9fb3cb;font-size:13px}.workspace textarea{min-height:120px;resize:vertical}.workspace-meta{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:7px;font-size:12px;color:#839ab7}.mobile-note{border-left:4px solid var(--warn);background:#2a2317;padding:12px 14px;border-radius:0 12px 12px 0;margin-top:14px;color:#f1dfb6}.hidden-file{display:none}
+
+.weekly-deliveries{margin-top:18px;padding-top:16px;border-top:1px solid var(--line)}.weekly-deliveries h4{margin:0 0 6px;font-size:16px}.weekly-deliveries p{margin:0 0 10px;color:#9fb3cb;font-size:13px}.weekly-actions{display:grid;grid-template-columns:repeat(5,minmax(135px,1fr));gap:8px}.weekbtn{border:1px solid #3d617f;background:#102b3d;color:#e8f6ff;border-radius:10px;padding:9px 8px;cursor:pointer;font-weight:800;font-size:12px}.weekbtn:hover{background:#173c52}.workspace-question{margin:10px 0 12px;padding:11px 13px;border-radius:10px;background:#0d2033;border:1px solid #2b4968;color:#dcecff}.workspace-question strong{color:#a9ffcb}.required-note{font-size:12px;color:#ffdca0;margin-top:8px}.print-report{display:none}.report-sheet{max-width:900px;margin:0 auto;background:#fff;color:#111;padding:24px}.report-head{border-bottom:2px solid #222;padding-bottom:14px;margin-bottom:20px}.report-head h1{font-size:24px;margin:0 0 5px}.report-meta{display:grid;grid-template-columns:1fr 1fr;gap:6px 18px;font-size:12px}.report-goal{margin:14px 0;padding:10px 12px;border:1px solid #aaa;background:#f7f7f7}.report-entry{break-inside:avoid;margin:18px 0;padding-bottom:14px;border-bottom:1px solid #ccc}.report-entry h2{font-size:18px;margin:0 0 8px}.report-q{font-weight:700;margin:7px 0}.report-a{white-space:pre-wrap;border-left:3px solid #555;padding:8px 10px;background:#fafafa}.report-checks{margin:8px 0 0;padding-left:20px}.report-empty{font-style:italic;color:#666}.report-footer{margin-top:26px;border-top:1px solid #aaa;padding-top:10px;font-size:11px;color:#555}.report-summary{display:flex;gap:18px;flex-wrap:wrap;font-size:12px;margin-top:8px}.week-tag{display:inline-block;padding:3px 8px;border:1px solid #777;border-radius:999px;font-size:11px;font-weight:700}
+
+@media(max-width:1050px){.weekly-actions{grid-template-columns:repeat(2,minmax(140px,1fr))}.shell{grid-template-columns:1fr}.sidebar{position:relative;height:auto;border-right:0;border-bottom:1px solid var(--line)}.navgroup{display:none}.herogrid,.grid4{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:700px){.weekly-actions{grid-template-columns:1fr}.toolgrid{grid-template-columns:1fr}.hero{padding-top:38px}.herogrid,.grid2,.grid3,.grid4{grid-template-columns:1fr}.flow .arrow{transform:rotate(90deg);flex:0 0 100%}.chapter{padding-top:40px;padding-bottom:40px}.hero h1{font-size:40px}}
+@media print{body{background:#fff;color:#111;font-size:11pt}body.week-report-print .shell{display:none!important}body.week-report-print .print-report{display:block!important}body.week-report-print .report-sheet{padding:0;max-width:none}body.week-report-print .report-entry{break-inside:avoid}.shell{display:block}.sidebar{display:none}.hero,.chapter,.footer{padding:20px 24px;border:0}.hero{background:#fff}.hero h1,.chapter h2,.chapter h3,.chapter h4,.metric strong,th{color:#111}.hero .sub,.lead,.mini,.week p,.brand p{color:#333}.card,.metric,.checkpoint,.callout,.formula,table,.workspace{box-shadow:none;background:#fff;color:#111;border:1px solid #999}.codebox{break-inside:avoid;background:#f7f7f7;border:1px solid #aaa}.codehead{background:#eee;color:#222}.copy,.project-tools{display:none}pre{color:#111;white-space:pre-wrap}.chapter{break-before:page}.chapter:first-of-type{break-before:auto}.printonly{display:block}.badge,.eyebrow{color:#333;border-color:#777}.flow .node{background:#fff;color:#111;border-color:#888}.workspace textarea{color:#111;background:#fff;border:1px solid #999;min-height:100px}}
+</style></head><body>
+<div class="shell"><aside class="sidebar"><div class="brand"><small>Projeto Integrador · IA</small><h1>IA de Nicho do Zero</h1><p>Guia completo: dados → rede → treino → MLOps → produto.</p><div class="progressbar"><i id="progressFill"></i></div><div class="progressmeta" id="progressMeta"></div></div>
+<div class="navgroup"><b>Começo</b><a href="#visao">Visão do projeto</a><a href="#cronograma">Cronograma</a><a href="#ambiente">Ambiente e Git</a><a href="#problema">Definição do problema</a></div>
+<div class="navgroup"><b>Dados e fundamentos</b><a href="#dados">Big Data + Dados</a><a href="#baseline">Baseline + regressão</a><a href="#rede">Rede + backprop</a><a href="#dataloader">DataLoader</a></div>
+<div class="navgroup"><b>Modelos</b><a href="#trilhas">Escolha de arquitetura</a><a href="#trilha-reg">Regressão</a><a href="#trilha-cls">Classificação</a><a href="#trilha-visao">Visão</a><a href="#trilha-rec">Recomendação</a><a href="#trilha-nlp">NLP generativo</a></div>
+<div class="navgroup"><b>Treino e MLOps</b><a href="#loss">Loss</a><a href="#treino">Treinamento</a><a href="#metricas">Avaliação</a><a href="#mlflow">MLflow</a><a href="#dvc">DVC</a><a href="#teste">Testes</a></div>
+<div class="navgroup"><b>Produto e entrega</b><a href="#infer">Inferência</a><a href="#api">API</a><a href="#interface">Interface</a><a href="#docker">Docker</a><a href="#aurora">Aurora</a><a href="#etica">Ética</a><a href="#repro">Reprodução</a><a href="#entregas">Entregáveis</a><a href="#rubrica">Rubrica</a><a href="#defesa">Defesa</a><a href="#checklist">Checklist mestre</a></div>
+<div class="navgroup"><b>Apêndices</b><a href="#comandos">Comandos</a><a href="#erros">Erros comuns</a><a href="#modelo-readme">README modelo</a></div>
+</aside>
+<main class="content"><header class="hero"><span class="badge">penúltimo período · ~5 semanas · CPU-first</span><h1>Super Tutorial: construa, treine e entregue uma IA de nicho do zero</h1><p class="sub">Um roteiro integrado de Engenharia de Dados, Big Data, Machine Learning, Deep Learning, PyTorch e MLOps. Cada grupo escolhe o tipo de IA adequado ao problema; o que não muda é a obrigação de compreender, medir e reproduzir o próprio aprendizado.</p><div class="herogrid"><div class="metric"><strong>5</strong><span>trilhas de IA</span></div><div class="metric"><strong>5</strong><span>semanas sugeridas</span></div><div class="metric"><strong>100</strong><span>pontos na rubrica</span></div><div class="metric"><strong>0</strong><span>modelos prontos necessários</span></div></div><p class="tocnote">Este arquivo funciona offline. Checkpoints e respostas são salvos automaticamente neste navegador. Como os computadores podem ser compartilhados, use <strong>Salvar progresso (.json)</strong> ao terminar cada sessão e guarde o arquivo no celular, Drive ou pendrive. Depois, use <strong>Carregar progresso</strong> em qualquer outro computador. Para imprimir ou gerar PDF, use <strong>Ctrl+P</strong>.</p>
+<div class="project-tools" id="projectTools"><h3>Caderno digital do grupo</h3><p>Preencha durante o projeto. O arquivo de progresso reúne identificação, checkpoints e respostas de todos os capítulos.</p><div class="toolgrid"><div class="field"><label for="studentName">Nome do aluno</label><input id="studentName" type="text" placeholder="Nome completo"></div><div class="field"><label for="className">Turma</label><input id="className" type="text" placeholder="Ex.: 5º período IA — Noite"></div><div class="field"><label for="groupName">Nome do grupo / projeto</label><input id="groupName" type="text" placeholder="Ex.: Equipe VisionCare — Classificador de imagens"></div><div class="field"><label for="members">Integrantes</label><input id="members" type="text" placeholder="Demais integrantes do grupo"></div></div><div class="required-note">Para gerar a entrega semanal em PDF, preencha pelo menos <strong>Nome do aluno</strong>, <strong>Turma</strong> e <strong>Grupo/projeto</strong>.</div><div class="toolactions"><button class="toolbtn primary" id="saveProgressBtn" type="button">💾 Salvar progresso (.json)</button><button class="toolbtn" id="loadProgressBtn" type="button">⬆️ Carregar progresso</button><button class="toolbtn" id="exportAnswersBtn" type="button">📄 Exportar caderno completo (.md)</button><button class="toolbtn danger" id="clearLocalBtn" type="button">🧹 Limpar dados deste PC</button><input class="hidden-file" id="progressFileInput" type="file" accept=".json,application/json"></div><div class="weekly-deliveries"><h4>Entregas por meta semanal</h4><p>Cada botão monta somente o relatório daquela semana, omite etapas sem resposta e abre a impressão. Escolha <strong>Salvar como PDF</strong>. O nome sugerido do arquivo inclui aluno, turma e semana.</p><div class="weekly-actions"><button class="weekbtn" type="button" data-print-week="1">📄 PDF · Semana 1</button><button class="weekbtn" type="button" data-print-week="2">📄 PDF · Semana 2</button><button class="weekbtn" type="button" data-print-week="3">📄 PDF · Semana 3</button><button class="weekbtn" type="button" data-print-week="4">📄 PDF · Semana 4</button><button class="weekbtn" type="button" data-print-week="5">📄 PDF · Semana 5</button></div></div><div class="save-status" id="saveStatus">Autosave local ativo.</div><div class="mobile-note"><strong>Computador da instituição:</strong> o autosave local não substitui o arquivo de progresso. Antes de sair do laboratório, salve o .json e leve-o no celular, Drive ou pendrive. Em outro computador, abra este HTML e use <strong>Carregar progresso</strong>.</div></div></header>
+<section id="visao" class="chapter"><div class="eyebrow">Parte 0 · orientação</div><h2>O projeto: construir uma IA de nicho do zero</h2><p class="lead">O objetivo não é reproduzir um ChatGPT. O objetivo é provar que o grupo entende o ciclo completo de uma solução de IA: problema → dados → modelo → treinamento → avaliação → MLOps → aplicação.</p>
+<div class="grid3">
+<div class="card"><h3>O que “do zero” significa</h3><p>Os <strong>pesos principais começam aleatórios</strong> e são ajustados pelo treinamento do grupo. PyTorch, NumPy, pandas, scikit-learn para métricas e outras bibliotecas são permitidos; baixar um modelo pré-treinado para ser o coração da solução não é.</p></div>
+<div class="card"><h3>O que é obrigatório</h3><p>Problema real e nichado, dataset documentado, baseline, rede implementada, treino reproduzível, avaliação reservada, versionamento, rastreio de experimentos, API ou interface e demonstração final.</p></div>
+<div class="card"><h3>O que pode variar</h3><p>Tipo de dado, arquitetura e métrica. Um grupo pode fazer previsão; outro, classificação; outro, visão; outro, recomendação; outro, um pequeno modelo de linguagem.</p></div>
+</div>
+<aside class="callout ok"><strong>Regra de ouro</strong><div>Se o grupo não consegue explicar de onde vieram os dados, o que o <em>forward</em> calcula, como a loss é formada, como o gradiente altera os pesos e como sabe que o modelo melhorou, o projeto ainda não está pronto.</div></aside>
+<h3>Arquitetura mental do trabalho</h3>
+<div class="flow"><div class="node">Problema</div><div class="arrow">→</div><div class="node">Dados</div><div class="arrow">→</div><div class="node">Baseline</div><div class="arrow">→</div><div class="node">Rede</div><div class="arrow">→</div><div class="node">Treino</div><div class="arrow">→</div><div class="node">Avaliação</div><div class="arrow">→</div><div class="node">Entrega</div></div>
+<h3>Tipos de projeto aceitos</h3>
+<table><thead><tr><th>Trilha</th><th>Entrada</th><th>Saída</th><th>Exemplos de nicho</th></tr></thead><tbody>
+<tr><td>A · Regressão</td><td>Variáveis numéricas/categóricas</td><td>Número contínuo</td><td>Demanda de refeições, consumo de energia, tempo de atendimento</td></tr>
+<tr><td>B · Classificação</td><td>Tabela ou texto</td><td>Classe</td><td>Triagem de chamados, risco, sentimento, categoria de documento</td></tr>
+<tr><td>C · Visão computacional</td><td>Imagem</td><td>Classe/score</td><td>Defeito visual, espécie, material, ocupação de vaga</td></tr>
+<tr><td>D · Recomendação</td><td>Usuário + item + histórico</td><td>Score/ranking</td><td>Conteúdo, produto, material didático</td></tr>
+<tr><td>E · NLP generativo</td><td>Texto</td><td>Texto</td><td>Assistente pequeno de domínio controlado, estilo Aurora</td></tr>
+</tbody></table>
+<div class="checkpoint"><h4>Checkpoint do grupo</h4><label class="check"><input type="checkbox" data-progress><span>O grupo escolheu um problema de nicho e consegue descrevê-lo em uma frase.</span></label><label class="check"><input type="checkbox" data-progress><span>A saída esperada da IA está definida objetivamente.</span></label><label class="check"><input type="checkbox" data-progress><span>O grupo sabe qual trilha técnica seguirá inicialmente.</span></label></div>
+</section><section id="cronograma" class="chapter"><div class="eyebrow">Parte 1 · gestão</div><h2>Cronograma de 5 semanas e entregas intermediárias</h2><p class="lead">Um mês é suficiente se o projeto tiver marcos pequenos. O pior cenário é “deixar para treinar no final”. Cada semana termina com um artefato verificável.</p>
+<div class="timeline">
+<div class="week"><strong>Semana 1 — Problema, dados e baseline</strong><p>Project charter, fonte dos dados, contrato dos dados, exploração, split e regressão/classificador simples como linha de base.</p></div>
+<div class="week"><strong>Semana 2 — Engenharia de dados + rede mínima</strong><p>Pipeline reproduzível, features/tokenização/imagens, DataLoader, primeira rede PyTorch e primeiro treino curto.</p></div>
+<div class="week"><strong>Semana 3 — Experimentos e melhoria</strong><p>Hipóteses, tuning controlado, curvas, validação, overfitting/underfitting, MLflow e DVC.</p></div>
+<div class="week"><strong>Semana 4 — Produto de IA</strong><p>Checkpoint selecionado, teste reservado, inferência, API/interface, logs, testes automatizados e Docker.</p></div>
+<div class="week"><strong>Semana 5 — Auditoria, documentação e apresentação</strong><p>Reprodução limpa, relatório final, limitações, ética, demo e defesa das decisões técnicas.</p></div>
+</div>
+<table><thead><tr><th>Marco</th><th>Evidência mínima</th><th>Pergunta que o grupo deve responder</th></tr></thead><tbody>
+<tr><td>M1</td><td>README + amostra de dados + EDA</td><td>“Qual problema estamos resolvendo e como mediremos sucesso?”</td></tr>
+<tr><td>M2</td><td>Treino executável + primeira curva</td><td>“Como os dados chegam aos tensores e aos pesos?”</td></tr>
+<tr><td>M3</td><td>MLflow/DVC + comparação de runs</td><td>“O que mudou e por que esperamos que melhore?”</td></tr>
+<tr><td>M4</td><td>API/interface + teste reservado</td><td>“O modelo generaliza para exemplos que não viu?”</td></tr>
+<tr><td>M5</td><td>Repo reproduzível + apresentação</td><td>“Outra pessoa consegue repetir nosso experimento?”</td></tr>
+</tbody></table>
+<div class="checkpoint"><h4>Checkpoint do grupo</h4><label class="check"><input type="checkbox" data-progress><span>Há um responsável por dados, um por modelagem e um por MLOps/documentação (papéis podem se sobrepor).</span></label><label class="check"><input type="checkbox" data-progress><span>O repositório possui issues/tarefas ou uma lista equivalente.</span></label><label class="check"><input type="checkbox" data-progress><span>O grupo reservou tempo para uma execução completa antes da apresentação.</span></label></div></section><section id="ambiente" class="chapter"><div class="eyebrow">Parte 2 · MLOps desde o primeiro dia</div><h2>Ambiente, Git e estrutura do repositório</h2><p class="lead">MLOps não entra no final. O projeto já deve nascer reproduzível: ambiente isolado, dependências registradas, Git, dados versionados e pastas previsíveis.</p>
+<h3>1. Criar o projeto e o ambiente</h3>
+<div class="codebox"><div class="codehead"><span>PowerShell</span><button class="copy" type="button">Copiar</button></div><pre><code>mkdir minha-ia-nicho
+cd minha-ia-nicho
+py -3.12 -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install --upgrade pip</code></pre></div>
+<h3>2. Dependências iniciais</h3>
+<div class="codebox"><div class="codehead"><span>PowerShell</span><button class="copy" type="button">Copiar</button></div><pre><code>pip install torch pandas numpy scikit-learn matplotlib jupyter \
+            mlflow dvc pydantic fastapi uvicorn pytest
+pip freeze &gt; requirements.txt</code></pre></div>
+<aside class="callout warn"><strong>Visão computacional</strong><div>Se a trilha usar imagens, adicione <span class="kbd">torchvision</span> e <span class="kbd">Pillow</span>. Para texto generativo, a biblioteca <span class="kbd">tokenizers</span> pode ser usada para treinar um tokenizer próprio; ela não fornece pesos pré-treinados.</div></aside>
+<h3>3. Estrutura recomendada</h3>
+<div class="tree">minha-ia-nicho/
+├── README.md
+├── requirements.txt
+├── .gitignore
+├── params.yaml
+├── data/
+│   ├── raw/          # cópia imutável da origem
+│   ├── processed/    # limpeza e transformações
+│   └── curated/      # pronto para modelagem
+├── notebooks/        # exploração; não é o pipeline final
+├── src/
+│   ├── data/
+│   ├── models/
+│   ├── training/
+│   ├── evaluation/
+│   └── api/
+├── tests/
+├── models/           # checkpoints produzidos pelo grupo
+├── reports/
+│   ├── figures/
+│   └── metrics/
+└── mlruns/           # pode ficar ignorado no Git</div>
+<h3>4. Git desde o primeiro commit</h3>
+<div class="codebox"><div class="codehead"><span>PowerShell</span><button class="copy" type="button">Copiar</button></div><pre><code>git init
+@&quot;
+.venv/
+__pycache__/
+.pytest_cache/
+mlruns/
+models/*.pt
+.env
+&quot;@ | Set-Content .gitignore
+
+git add .
+git commit -m &quot;chore: estrutura inicial do projeto de IA&quot;</code></pre></div>
+<aside class="callout danger"><strong>Não versionar dados sensíveis</strong><div>Dados pessoais, prontuários, documentos privados, senhas e chaves de API não devem ir para GitHub. O grupo deve anonimizar, sintetizar ou usar fontes públicas/licenciadas.</div></aside>
+<div class="checkpoint"><h4>Checkpoint do grupo</h4><label class="check"><input type="checkbox" data-progress><span>O projeto abre em um ambiente virtual limpo.</span></label><label class="check"><input type="checkbox" data-progress><span>requirements.txt foi gerado.</span></label><label class="check"><input type="checkbox" data-progress><span>O primeiro commit foi realizado.</span></label><label class="check"><input type="checkbox" data-progress><span>A estrutura separa dados crus, processados e curados.</span></label></div>
+</section><section id="problema" class="chapter"><div class="eyebrow">Parte 3 · ciência aplicada</div><h2>Transformar um problema real em tarefa de aprendizado</h2><p class="lead">“Quero fazer uma IA para saúde” é amplo demais. Uma boa proposta diz quem usa, qual entrada chega, qual saída é produzida e como o resultado será medido.</p>
+<h3>Canvas técnico de uma página</h3>
+<table><tbody>
+<tr><th>Usuário</th><td>Quem utilizará a solução?</td></tr><tr><th>Decisão</th><td>Que decisão ou tarefa será apoiada?</td></tr>
+<tr><th>Entrada</th><td>Quais dados existem no momento da inferência?</td></tr><tr><th>Saída</th><td>Número, classe, ranking ou texto?</td></tr>
+<tr><th>Erro caro</th><td>Falso positivo, falso negativo, grande erro numérico, resposta inventada?</td></tr>
+<tr><th>Métrica</th><td>MAE/RMSE, F1, recall, accuracy, top-k, perplexity etc.</td></tr>
+<tr><th>Baseline</th><td>Qual solução simples precisa ser superada?</td></tr>
+</tbody></table>
+<h3>Exemplo ruim → exemplo bom</h3>
+<div class="grid2"><div class="card"><h4 class="dangertext">Ruim</h4><p>“Uma IA para escolas.”</p><p>Não define tarefa, dado, saída nem critério de sucesso.</p></div><div class="card"><h4 class="oktext">Bom</h4><p>“Prever a quantidade de refeições servidas por turno usando histórico, dia da semana, calendário e quantidade de alunos, avaliando MAE em dias nunca usados no treino.”</p></div></div>
+<h3>Hipótese antes do código</h3>
+<div class="codebox"><div class="codehead"><span>Markdown</span><button class="copy" type="button">Copiar</button></div><pre><code># reports/hypothesis.md
+Hipótese H1:
+Adicionar dia-da-semana e indicador de feriado ao histórico de demanda
+reduzirá o MAE de validação em relação ao baseline de média móvel.
+
+Como testar:
+1. Treinar baseline.
+2. Treinar MLP com features básicas.
+3. Adicionar features de calendário.
+4. Comparar no MESMO conjunto de validação.</code></pre></div>
+<div class="checkpoint"><h4>Checkpoint do grupo</h4><label class="check"><input type="checkbox" data-progress><span>A tarefa cabe em uma frase precisa.</span></label><label class="check"><input type="checkbox" data-progress><span>Existe pelo menos uma métrica técnica definida.</span></label><label class="check"><input type="checkbox" data-progress><span>Existe um baseline simples definido antes da rede neural.</span></label><label class="check"><input type="checkbox" data-progress><span>O grupo escreveu ao menos uma hipótese testável.</span></label></div>
+</section><section id="dados" class="chapter"><div class="eyebrow">Parte 4 · Big Data + Engenharia de Dados</div><h2>Dados: origem, qualidade, volume, velocidade e valor</h2><p class="lead">Mesmo quando o dataset é pequeno, o grupo deve pensar como engenheiro de dados: linhagem, esquema, qualidade, particionamento, processamento e separação entre dados crus e dados de treino.</p>
+<h3>Dos 5 Vs ao projeto</h3>
+<div class="grid3">
+<div class="card"><h4>Volume</h4><p>Quantos registros, imagens ou tokens? Cabe em memória? Precisa de leitura em lotes?</p></div>
+<div class="card"><h4>Velocidade</h4><p>É uma fotografia histórica ou novos eventos chegam continuamente? Batch ou streaming?</p></div>
+<div class="card"><h4>Variedade</h4><p>Tabelas, texto, imagens, JSON, logs? Quais formatos entram no pipeline?</p></div>
+<div class="card"><h4>Veracidade</h4><p>Há valores faltantes, duplicados, rótulos incorretos, vieses de coleta?</p></div>
+<div class="card"><h4>Valor</h4><p>A saída melhora uma tarefa real ou é apenas uma demonstração sem uso?</p></div>
+</div>
+<h3>Arquitetura em camadas</h3>
+<div class="flow"><div class="node">Fonte</div><div class="arrow">→</div><div class="node">RAW<br><span class="mini">imutável</span></div><div class="arrow">→</div><div class="node">PROCESSED<br><span class="mini">limpo</span></div><div class="arrow">→</div><div class="node">CURATED<br><span class="mini">features/splits</span></div><div class="arrow">→</div><div class="node">DataLoader</div></div>
+<h3>Manifesto de dados</h3>
+<div class="codebox"><div class="codehead"><span>JSON</span><button class="copy" type="button">Copiar</button></div><pre><code>{
+  &quot;dataset&quot;: &quot;chamados-ti-v1&quot;,
+  &quot;source&quot;: &quot;exportação anonimizada do sistema interno&quot;,
+  &quot;license_or_permission&quot;: &quot;uso acadêmico autorizado&quot;,
+  &quot;raw_sha256&quot;: &quot;...&quot;,
+  &quot;rows_raw&quot;: 8432,
+  &quot;rows_curated&quot;: 7910,
+  &quot;target&quot;: &quot;categoria&quot;,
+  &quot;split&quot;: {&quot;train&quot;: 0.70, &quot;validation&quot;: 0.15, &quot;test&quot;: 0.15},
+  &quot;seed&quot;: 42,
+  &quot;known_limitations&quot;: [&quot;poucos exemplos da classe rede&quot;]
+}</code></pre></div>
+<h3>Validação do esquema antes do treino</h3>
+<div class="codebox"><div class="codehead"><span>python</span><button class="copy" type="button">Copiar</button></div><pre><code>from pathlib import Path
+import pandas as pd
+
+RAW = Path(&quot;data/raw/chamados.csv&quot;)
+df = pd.read_csv(RAW)
+
+required = {&quot;texto&quot;, &quot;categoria&quot;, &quot;data_abertura&quot;}
+missing = required - set(df.columns)
+assert not missing, f&quot;Colunas ausentes: {missing}&quot;
+assert df[&quot;texto&quot;].notna().all(), &quot;Há textos nulos&quot;
+assert df[&quot;categoria&quot;].nunique() &gt;= 2, &quot;A tarefa precisa de mais de uma classe&quot;
+
+print(&quot;linhas:&quot;, len(df))
+print(&quot;duplicadas:&quot;, df.duplicated().sum())
+print(df[&quot;categoria&quot;].value_counts(dropna=False))</code></pre></div>
+<aside class="callout warn"><strong>Data leakage</strong><div>Nunca permita que uma feature revele a resposta de forma indireta. Ex.: prever “cancelamento” usando uma coluna preenchida apenas depois que o cancelamento ocorreu. O modelo parecerá excelente e falhará em produção.</div></aside>
+<h3>Split correto</h3>
+<p>Para dados independentes, um split estratificado é adequado. Para séries temporais, <strong>o futuro não pode aparecer no treino do passado</strong>. Para pessoas/pacientes/usuários repetidos, considere dividir por entidade para evitar que o mesmo indivíduo apareça em treino e teste.</p>
+<div class="codebox"><div class="codehead"><span>python</span><button class="copy" type="button">Copiar</button></div><pre><code>from sklearn.model_selection import train_test_split
+
+train, temp = train_test_split(
+    df, test_size=0.30, random_state=42, stratify=df[&quot;categoria&quot;])
+val, test = train_test_split(
+    temp, test_size=0.50, random_state=42, stratify=temp[&quot;categoria&quot;])
+
+train.to_parquet(&quot;data/curated/train.parquet&quot;, index=False)
+val.to_parquet(&quot;data/curated/validation.parquet&quot;, index=False)
+test.to_parquet(&quot;data/curated/test.parquet&quot;, index=False)
+# test.parquet deve ser congelado e evitado durante tuning.</code></pre></div>
+<div class="checkpoint"><h4>Checkpoint do grupo</h4><label class="check"><input type="checkbox" data-progress><span>Origem e permissão/licença dos dados estão documentadas.</span></label><label class="check"><input type="checkbox" data-progress><span>RAW não é sobrescrito pelo pipeline.</span></label><label class="check"><input type="checkbox" data-progress><span>Há validações mínimas de esquema e qualidade.</span></label><label class="check"><input type="checkbox" data-progress><span>Train/validation/test foram separados antes do tuning.</span></label><label class="check"><input type="checkbox" data-progress><span>O teste reservado não está sendo consultado a cada experimento.</span></label></div>
+</section><section id="baseline" class="chapter"><div class="eyebrow">Parte 5 · aprendizado de máquina</div><h2>Baseline e regressão linear: a ponte para redes neurais</h2><p class="lead">Antes da rede, construa uma solução simples. Ela cria uma referência objetiva e recupera conceitos fundamentais: função, erro, gradiente e otimização.</p>
+<h3>Regressão linear em uma dimensão</h3>
+<div class="formula">ŷ = wx + b</div>
+<p>O modelo possui dois parâmetros treináveis: <strong>w</strong> (inclinação) e <strong>b</strong> (intercepto). Se usarmos erro quadrático médio:</p>
+<div class="formula">MSE = (1/n) Σ(ŷᵢ − yᵢ)²</div>
+<p>O gradiente informa em que direção cada parâmetro aumenta a loss. O gradient descent atualiza no sentido oposto:</p>
+<div class="formula">w ← w − η ∂L/∂w &nbsp;&nbsp;&nbsp; b ← b − η ∂L/∂b</div>
+<h3>Faça uma vez sem autograd</h3>
+<div class="codebox"><div class="codehead"><span>python</span><button class="copy" type="button">Copiar</button></div><pre><code>import numpy as np
+
+x = np.array([1., 2., 3., 4.])
+y = np.array([3., 5., 7., 9.])
+w, b = 0.0, 0.0
+lr = 0.05
+
+for step in range(200):
+    y_hat = w*x + b
+    error = y_hat - y
+    loss = np.mean(error**2)
+
+    dw = 2 * np.mean(error * x)
+    db = 2 * np.mean(error)
+
+    w -= lr * dw
+    b -= lr * db
+
+print(w, b, loss)  # aproximadamente y = 2x + 1</code></pre></div>
+<h3>Agora a mesma ideia no PyTorch</h3>
+<div class="codebox"><div class="codehead"><span>python</span><button class="copy" type="button">Copiar</button></div><pre><code>import torch
+
+x = torch.tensor([[1.],[2.],[3.],[4.]])
+y = torch.tensor([[3.],[5.],[7.],[9.]])
+
+model = torch.nn.Linear(1, 1)
+optimizer = torch.optim.SGD(model.parameters(), lr=0.05)
+loss_fn = torch.nn.MSELoss()
+
+for step in range(200):
+    optimizer.zero_grad()
+    y_hat = model(x)          # forward
+    loss = loss_fn(y_hat, y)  # erro
+    loss.backward()           # gradientes
+    optimizer.step()          # atualiza pesos
+
+print(model.weight.item(), model.bias.item(), loss.item())</code></pre></div>
+<aside class="callout ok"><strong>Conexão central</strong><div>Uma rede neural é muito maior, mas o ciclo é o mesmo: <strong>forward → loss → backward → optimizer.step()</strong>. Essa sequência deve ser explicável por todos os grupos.</div></aside>
+<h3>Baselines por trilha</h3>
+<table><thead><tr><th>Trilha</th><th>Baseline sugerido</th><th>Por que é útil</th></tr></thead><tbody>
+<tr><td>Regressão</td><td>Média/mediana ou regressão linear</td><td>Mostra se a rede realmente aprende algo além do óbvio.</td></tr>
+<tr><td>Classificação</td><td>Classe majoritária / regressão logística</td><td>Evita comemorar accuracy alta em dataset desbalanceado.</td></tr>
+<tr><td>Visão</td><td>Classe majoritária + modelo pequeno</td><td>Cria referência para a CNN.</td></tr>
+<tr><td>Recomendação</td><td>Itens mais populares</td><td>Ranking sofisticado deve superar popularidade.</td></tr>
+<tr><td>Texto generativo</td><td>Distribuição aleatória / n-gram simples</td><td>Mostra a diferença entre memorizar sequência local e aprender representações.</td></tr>
+</tbody></table>
+<div class="checkpoint"><h4>Checkpoint do grupo</h4><label class="check"><input type="checkbox" data-progress><span>Existe um baseline executável.</span></label><label class="check"><input type="checkbox" data-progress><span>A métrica do baseline foi registrada.</span></label><label class="check"><input type="checkbox" data-progress><span>O grupo consegue explicar MSE ou a loss correspondente à sua tarefa.</span></label><label class="check"><input type="checkbox" data-progress><span>O grupo executou pelo menos um exemplo de gradient descent.</span></label></div>
+</section><section id="rede" class="chapter"><div class="eyebrow">Parte 6 · Deep Learning</div><h2>Do neurônio à rede: forward, ativação e backpropagation</h2><p class="lead">Aqui começa o modelo principal. PyTorch automatiza derivadas, mas não elimina a obrigação de entender tensores, camadas, ativações e fluxo do gradiente.</p>
+<h3>Neurônio artificial</h3><div class="formula">z = w₁x₁ + w₂x₂ + ... + wₙxₙ + b &nbsp;&nbsp; → &nbsp;&nbsp; a = f(z)</div>
+<p>Sem não linearidade, empilhar camadas lineares continua equivalente a uma transformação linear. ReLU, GELU, sigmoid e outras ativações permitem modelar relações não lineares.</p>
+<h3>MLP mínima para dados tabulares</h3>
+<div class="codebox"><div class="codehead"><span>python</span><button class="copy" type="button">Copiar</button></div><pre><code>import torch
+from torch import nn
+
+class MLP(nn.Module):
+    def __init__(self, n_features: int, n_classes: int):
+        super().__init__()
+        self.net = nn.Sequential(
+            nn.Linear(n_features, 64),
+            nn.ReLU(),
+            nn.Dropout(0.2),
+            nn.Linear(64, 32),
+            nn.ReLU(),
+            nn.Linear(32, n_classes),
+        )
+
+    def forward(self, x):
+        return self.net(x)
+
+model = MLP(n_features=12, n_classes=4)
+print(sum(p.numel() for p in model.parameters()))</code></pre></div>
+<h3>Backpropagation em linguagem direta</h3>
+<ol><li>O <strong>forward</strong> usa os pesos atuais e produz uma previsão.</li><li>A <strong>loss</strong> mede o erro.</li><li>O <strong>backward</strong> aplica a regra da cadeia para calcular ∂L/∂parâmetro.</li><li>O otimizador usa esses gradientes para atualizar os pesos.</li><li>O ciclo se repete em vários batches.</li></ol>
+<h3>Inspecionando gradientes</h3>
+<div class="codebox"><div class="codehead"><span>python</span><button class="copy" type="button">Copiar</button></div><pre><code>optimizer.zero_grad()
+logits = model(x_batch)
+loss = loss_fn(logits, y_batch)
+loss.backward()
+
+for name, param in model.named_parameters():
+    if param.grad is not None:
+        print(name, &quot;grad L2 =&quot;, param.grad.norm().item())
+
+optimizer.step()</code></pre></div>
+<aside class="callout warn"><strong>Gradiente zero, enorme ou NaN</strong><div>Gradientes podem desaparecer, explodir ou ficar não finitos. Inspecione a loss, escala dos dados, learning rate, ativações e normalização. Clipping é útil em alguns modelos, mas não substitui diagnóstico.</div></aside>
+<div class="checkpoint"><h4>Checkpoint do grupo</h4><label class="check"><input type="checkbox" data-progress><span>O grupo sabe a forma (shape) dos tensores de entrada e saída.</span></label><label class="check"><input type="checkbox" data-progress><span>Consegue contar os parâmetros treináveis.</span></label><label class="check"><input type="checkbox" data-progress><span>Consegue apontar onde ocorre forward, loss, backward e optimizer.step().</span></label><label class="check"><input type="checkbox" data-progress><span>Consegue exibir a norma de ao menos um gradiente.</span></label></div>
+</section><section id="dataloader" class="chapter"><div class="eyebrow">Parte 7 · pipeline de treino</div><h2>Dataset, DataLoader, batch, epoch e reprodutibilidade</h2><p class="lead">Um treino sério não recebe “qualquer lista”. Ele recebe um pipeline determinístico que transforma exemplos em tensores, forma batches e separa treino de avaliação.</p>
+<h3>Dataset genérico</h3>
+<div class="codebox"><div class="codehead"><span>python</span><button class="copy" type="button">Copiar</button></div><pre><code>import torch
+from torch.utils.data import Dataset, DataLoader
+
+class TabularDataset(Dataset):
+    def __init__(self, X, y):
+        self.X = torch.tensor(X, dtype=torch.float32)
+        self.y = torch.tensor(y, dtype=torch.long)
+
+    def __len__(self):
+        return len(self.X)
+
+    def __getitem__(self, idx):
+        return self.X[idx], self.y[idx]
+
+train_loader = DataLoader(
+    TabularDataset(X_train, y_train),
+    batch_size=64,
+    shuffle=True,
+    num_workers=0,
+)</code></pre></div>
+<h3>Batch × epoch × step</h3>
+<table><tbody><tr><th>Batch</th><td>Pequeno conjunto de exemplos processado de uma vez.</td></tr><tr><th>Step</th><td>Uma atualização do otimizador.</td></tr><tr><th>Epoch</th><td>Uma passagem aproximada por todo o dataset.</td></tr></tbody></table>
+<h3>Loop reutilizável</h3>
+<div class="codebox"><div class="codehead"><span>python</span><button class="copy" type="button">Copiar</button></div><pre><code>def train_one_epoch(model, loader, optimizer, loss_fn, device=&quot;cpu&quot;):
+    model.train()
+    total_loss = 0.0
+
+    for X, y in loader:
+        X, y = X.to(device), y.to(device)
+        optimizer.zero_grad(set_to_none=True)
+        pred = model(X)
+        loss = loss_fn(pred, y)
+        loss.backward()
+        torch.nn.utils.clip_grad_norm_(model.parameters(), max_norm=1.0)
+        optimizer.step()
+        total_loss += loss.item() * len(X)
+
+    return total_loss / len(loader.dataset)
+
+@torch.inference_mode()
+def evaluate_loss(model, loader, loss_fn, device=&quot;cpu&quot;):
+    model.eval()
+    total_loss = 0.0
+    for X, y in loader:
+        X, y = X.to(device), y.to(device)
+        total_loss += loss_fn(model(X), y).item() * len(X)
+    return total_loss / len(loader.dataset)</code></pre></div>
+<h3>Seeds e determinismo</h3>
+<div class="codebox"><div class="codehead"><span>python</span><button class="copy" type="button">Copiar</button></div><pre><code>import random, numpy as np, torch
+SEED = 42
+random.seed(SEED)
+np.random.seed(SEED)
+torch.manual_seed(SEED)
+# Em alguns ambientes/ops, determinismo total pode reduzir desempenho.
+torch.use_deterministic_algorithms(True)</code></pre></div>
+<div class="checkpoint"><h4>Checkpoint do grupo</h4><label class="check"><input type="checkbox" data-progress><span>Train loader embaralha; validation/test não dependem de shuffle para a métrica.</span></label><label class="check"><input type="checkbox" data-progress><span>O grupo registrou batch size, learning rate e seed.</span></label><label class="check"><input type="checkbox" data-progress><span>Existe uma função separada de avaliação sem atualização de pesos.</span></label><label class="check"><input type="checkbox" data-progress><span>A mesma configuração produz resultados compatíveis em nova execução.</span></label></div>
+</section><section id="trilhas" class="chapter"><div class="eyebrow">Parte 8 · escolha de arquitetura</div><h2>Trilhas técnicas: escolha o modelo pelo problema</h2><p class="lead">A arquitetura não deve ser escolhida porque “está na moda”. Ela deve combinar com o tipo de dado, volume disponível, custo e forma da saída.</p>
+<div class="grid3">
+<div class="card"><h3>A · Regressão</h3><p><span class="tag">MLP</span><span class="tag">MSE/MAE</span></p><p>Previsão numérica. Comece pequeno e compare com regressão linear.</p><a href="#trilha-reg">Abrir trilha →</a></div>
+<div class="card"><h3>B · Classificação</h3><p><span class="tag">MLP</span><span class="tag">Embedding</span><span class="tag">CE</span></p><p>Classes tabulares ou textuais. Atenção ao desbalanceamento.</p><a href="#trilha-cls">Abrir trilha →</a></div>
+<div class="card"><h3>C · Visão</h3><p><span class="tag">CNN</span><span class="tag">Conv2d</span></p><p>Aprende filtros diretamente das imagens, com pesos aleatórios.</p><a href="#trilha-visao">Abrir trilha →</a></div>
+<div class="card"><h3>D · Recomendação</h3><p><span class="tag">Embeddings</span><span class="tag">ranking</span></p><p>Aprende representações de usuários e itens.</p><a href="#trilha-rec">Abrir trilha →</a></div>
+<div class="card"><h3>E · NLP generativo</h3><p><span class="tag">Tokenizer</span><span class="tag">Transformer</span></p><p>Mais difícil; manter domínio e modelo pequenos.</p><a href="#trilha-nlp">Abrir trilha →</a></div>
+</div>
+<aside class="callout warn"><strong>Comece menor do que você acha necessário</strong><div>Um modelo pequeno que treina, mede e reproduz vale mais do que uma arquitetura enorme que não termina em CPU. Só aumente complexidade após medir o baseline.</div></aside></section><section id="trilha-reg" class="chapter"><div class="eyebrow">Trilha A</div><h2>Regressão neural para previsão numérica</h2><p class="lead">Use quando a resposta é um número contínuo. A rede final pode ser um MLP com uma saída; o baseline deve ser média, regressão linear ou outro método simples.</p>
+<div class="codebox"><div class="codehead"><span>python</span><button class="copy" type="button">Copiar</button></div><pre><code>class Regressor(torch.nn.Module):
+    def __init__(self, n_features):
+        super().__init__()
+        self.net = torch.nn.Sequential(
+            torch.nn.Linear(n_features, 64),
+            torch.nn.ReLU(),
+            torch.nn.Linear(64, 32),
+            torch.nn.ReLU(),
+            torch.nn.Linear(32, 1),
+        )
+    def forward(self, x):
+        return self.net(x).squeeze(1)
+
+model = Regressor(n_features=X_train.shape[1])
+loss_fn = torch.nn.MSELoss()
+optimizer = torch.optim.AdamW(model.parameters(), lr=1e-3)</code></pre></div>
+<h3>Métricas recomendadas</h3><p><strong>MAE</strong> é interpretável na unidade do problema. <strong>RMSE</strong> pune erros grandes. R² pode complementar, mas não deve ser a única evidência.</p>
+<aside class="callout ok"><strong>Exemplo realista</strong><div>Prever consumo diário ou demanda de refeições. Compare: média histórica → regressão linear → MLP. Se a MLP não superar o baseline no teste reservado, o grupo deve explicar por quê em vez de esconder o resultado.</div></aside>
+</section><section id="trilha-cls" class="chapter"><div class="eyebrow">Trilha B</div><h2>Classificação tabular ou de texto</h2><p class="lead">Use quando a saída é uma classe discreta. Para texto, o grupo pode construir vocabulário/embedding próprios sem depender de BERT ou outro modelo pré-treinado.</p>
+<h3>Classificação multiclasse</h3>
+<div class="codebox"><div class="codehead"><span>python</span><button class="copy" type="button">Copiar</button></div><pre><code>model = MLP(n_features=12, n_classes=4)
+loss_fn = torch.nn.CrossEntropyLoss()
+# A camada final NÃO usa softmax durante o treino.
+# CrossEntropyLoss recebe logits e aplica a transformação necessária.
+
+logits = model(X_batch)        # [batch, 4]
+loss = loss_fn(logits, y_batch)
+pred = logits.argmax(dim=1)</code></pre></div>
+<h3>Texto sem modelo pré-treinado</h3>
+<p>Uma opção intermediária é criar um vocabulário do corpus, mapear palavras/tokens para IDs, treinar <strong>nn.Embedding</strong> aleatoriamente e depois classificar a média/saída de uma pequena rede.</p>
+<div class="codebox"><div class="codehead"><span>python</span><button class="copy" type="button">Copiar</button></div><pre><code>class TextClassifier(torch.nn.Module):
+    def __init__(self, vocab_size, n_classes, dim=64):
+        super().__init__()
+        self.embedding = torch.nn.Embedding(vocab_size, dim, padding_idx=0)
+        self.net = torch.nn.Sequential(
+            torch.nn.Linear(dim, 64), torch.nn.ReLU(),
+            torch.nn.Linear(64, n_classes)
+        )
+
+    def forward(self, token_ids):
+        emb = self.embedding(token_ids)      # [B, T, D]
+        pooled = emb.mean(dim=1)             # baseline neural simples
+        return self.net(pooled)</code></pre></div>
+<aside class="callout warn"><strong>Accuracy pode enganar</strong><div>Se 90% dos chamados são “suporte”, responder sempre “suporte” dá 90% de accuracy. Relate precision, recall e F1 por classe; use matriz de confusão.</div></aside>
+</section><section id="trilha-visao" class="chapter"><div class="eyebrow">Trilha C</div><h2>Visão computacional com CNN treinada do zero</h2><p class="lead">Para imagens, uma CNN pequena aprende filtros a partir de pesos aleatórios. Não use ResNet/MobileNet pré-treinada como modelo principal se o objetivo é demonstrar treinamento próprio.</p>
+<div class="codebox"><div class="codehead"><span>python</span><button class="copy" type="button">Copiar</button></div><pre><code>import torch
+from torch import nn
+
+class SmallCNN(nn.Module):
+    def __init__(self, n_classes):
+        super().__init__()
+        self.features = nn.Sequential(
+            nn.Conv2d(3, 16, 3, padding=1), nn.ReLU(), nn.MaxPool2d(2),
+            nn.Conv2d(16, 32, 3, padding=1), nn.ReLU(), nn.MaxPool2d(2),
+            nn.Conv2d(32, 64, 3, padding=1), nn.ReLU(), nn.AdaptiveAvgPool2d(1),
+        )
+        self.head = nn.Linear(64, n_classes)
+
+    def forward(self, x):
+        x = self.features(x).flatten(1)
+        return self.head(x)</code></pre></div>
+<h3>Cuidados específicos</h3><ul><li>Split por objeto/pessoa quando fotos quase idênticas pertencem ao mesmo item.</li><li>Normalizar tamanho e escala das imagens.</li><li>Data augmentation apenas no treino.</li><li>Mostrar exemplos de falso positivo e falso negativo.</li></ul>
+<aside class="callout warn"><strong>CPU-first</strong><div>Use imagens pequenas, como 64×64 ou 96×96, e redes compactas. Um projeto acadêmico completo não precisa de milhões de imagens.</div></aside>
+</section><section id="trilha-rec" class="chapter"><div class="eyebrow">Trilha D</div><h2>Sistema de recomendação com embeddings próprios</h2><p class="lead">Embeddings também são redes neurais. O modelo aprende vetores para usuários e itens, permitindo estimar afinidade ou nota.</p>
+<div class="codebox"><div class="codehead"><span>python</span><button class="copy" type="button">Copiar</button></div><pre><code>class MatrixFactorization(torch.nn.Module):
+    def __init__(self, n_users, n_items, dim=32):
+        super().__init__()
+        self.user_emb = torch.nn.Embedding(n_users, dim)
+        self.item_emb = torch.nn.Embedding(n_items, dim)
+        self.user_bias = torch.nn.Embedding(n_users, 1)
+        self.item_bias = torch.nn.Embedding(n_items, 1)
+
+    def forward(self, user_id, item_id):
+        u = self.user_emb(user_id)
+        i = self.item_emb(item_id)
+        interaction = (u * i).sum(dim=1)
+        return interaction + self.user_bias(user_id).squeeze(1) + self.item_bias(item_id).squeeze(1)</code></pre></div>
+<p>Para nota explícita, use MSE/MAE. Para ranking implícito, o grupo pode modelar pares positivos/negativos e avaliar Precision@K/Recall@K.</p>
+<aside class="callout ok"><strong>Baseline obrigatório</strong><div>Itens mais populares é um baseline forte. Se o modelo neural não superar popularidade, isso é um resultado válido e deve ser analisado.</div></aside>
+</section><section id="trilha-nlp" class="chapter"><div class="eyebrow">Trilha E</div><h2>Pequeno modelo de linguagem: tokenizer + Transformer causal</h2><p class="lead">É a trilha mais próxima da Aurora. O objetivo deve ser um domínio restrito e controlado. Uma rede pequena não terá conhecimento geral, e isso faz parte do experimento.</p>
+<h3>Tokenizer próprio</h3>
+<div class="codebox"><div class="codehead"><span>python</span><button class="copy" type="button">Copiar</button></div><pre><code>from tokenizers import Tokenizer, models, pre_tokenizers, trainers, decoders
+
+special = [&quot;&lt;pad&gt;&quot;, &quot;&lt;bos&gt;&quot;, &quot;&lt;user&gt;&quot;, &quot;&lt;assistant&gt;&quot;, &quot;&lt;eos&gt;&quot;, &quot;&lt;unk&gt;&quot;]
+tok = Tokenizer(models.BPE(unk_token=&quot;&lt;unk&gt;&quot;))
+tok.pre_tokenizer = pre_tokenizers.ByteLevel(add_prefix_space=False)
+tok.decoder = decoders.ByteLevel()
+trainer = trainers.BpeTrainer(vocab_size=2000, special_tokens=special)
+
+tok.train_from_iterator(textos_do_TREINO, trainer)
+tok.save(&quot;models/tokenizer.json&quot;)</code></pre></div>
+<aside class="callout danger"><strong>Regra metodológica</strong><div>Tokenizer deve ser treinado apenas com o conjunto de treino. Validação e teste não podem “vazar” conteúdo para a construção do vocabulário quando o grupo pretende medir generalização de forma rigorosa.</div></aside>
+<h3>Transformer causal mínimo</h3>
+<div class="codebox"><div class="codehead"><span>python</span><button class="copy" type="button">Copiar</button></div><pre><code>from dataclasses import dataclass
+import torch
+from torch import nn
+from torch.nn import functional as F
+
+@dataclass
+class Config:
+    vocab_size: int
+    context: int = 256
+    width: int = 128
+    layers: int = 3
+    heads: int = 4
+    dropout: float = 0.1
+
+class Block(nn.Module):
+    def __init__(self, c):
+        super().__init__()
+        self.n1 = nn.LayerNorm(c.width)
+        self.n2 = nn.LayerNorm(c.width)
+        self.attn = nn.MultiheadAttention(c.width, c.heads, dropout=c.dropout, batch_first=True)
+        self.ff = nn.Sequential(nn.Linear(c.width, 4*c.width), nn.GELU(), nn.Linear(4*c.width, c.width))
+
+    def forward(self, x):
+        T = x.size(1)
+        mask = torch.triu(torch.ones(T, T, device=x.device, dtype=torch.bool), diagonal=1)
+        y, _ = self.attn(self.n1(x), self.n1(x), self.n1(x), attn_mask=mask, need_weights=False)
+        x = x + y
+        return x + self.ff(self.n2(x))
+
+class MiniLanguageModel(nn.Module):
+    def __init__(self, c):
+        super().__init__(); self.c=c
+        self.token = nn.Embedding(c.vocab_size, c.width)
+        self.pos = nn.Embedding(c.context, c.width)
+        self.blocks = nn.Sequential(*[Block(c) for _ in range(c.layers)])
+        self.norm = nn.LayerNorm(c.width)
+        self.head = nn.Linear(c.width, c.vocab_size, bias=False)
+
+    def forward(self, ids):
+        pos = torch.arange(ids.size(1), device=ids.device)
+        x = self.token(ids) + self.pos(pos)
+        return self.head(self.norm(self.blocks(x)))</code></pre></div>
+<h3>Loss autoregressiva</h3><p>O modelo recebe tokens anteriores e tenta prever o próximo token. A cross-entropy compara os logits com o token verdadeiro. Durante geração, o modelo realimenta os tokens escolhidos.</p>
+<aside class="callout ok"><strong>Estudo de caso: Aurora</strong><div>A Aurora usa exatamente esse princípio: embeddings de token e posição, blocos Transformer causais, cross-entropy, backpropagation e AdamW. Ela possui pesos próprios e serve como referência de processo — não como código que todos precisam copiar.</div></aside>
+</section><section id="loss" class="chapter"><div class="eyebrow">Parte 9 · matemática aplicada</div><h2>Loss, sigmoid, softmax e cross-entropy</h2><p class="lead">Escolher a loss errada muda completamente o aprendizado. A saída do modelo e o tipo de alvo precisam combinar.</p>
+<table><thead><tr><th>Tarefa</th><th>Saída da rede</th><th>Loss típica</th></tr></thead><tbody>
+<tr><td>Regressão</td><td>1 ou mais valores contínuos</td><td>MSELoss / L1Loss</td></tr>
+<tr><td>Multiclasse exclusiva</td><td>logits [B,C]</td><td>CrossEntropyLoss</td></tr>
+<tr><td>Binária/multilabel</td><td>logits</td><td>BCEWithLogitsLoss</td></tr>
+<tr><td>Próximo token</td><td>logits [B,T,V]</td><td>CrossEntropyLoss</td></tr>
+</tbody></table>
+<div class="formula">softmax(zᵢ) = eᶻⁱ / Σⱼ eᶻʲ</div>
+<div class="formula">CE = − log p(classe correta)</div>
+<p>Quanto menor a probabilidade atribuída à classe correta, maior a penalidade. Em PyTorch, prefira as funções que recebem <strong>logits</strong> diretamente por estabilidade numérica.</p>
+<h3>Experimento obrigatório: learning rate</h3>
+<div class="codebox"><div class="codehead"><span>python</span><button class="copy" type="button">Copiar</button></div><pre><code># executar a MESMA configuração com três taxas
+learning_rates = [1e-2, 1e-3, 1e-4]
+# registrar curva train/validation para cada uma
+# responder: qual converge? qual oscila? qual aprende devagar?</code></pre></div>
+<div class="checkpoint"><h4>Checkpoint do grupo</h4><label class="check"><input type="checkbox" data-progress><span>A loss escolhida corresponde à tarefa.</span></label><label class="check"><input type="checkbox" data-progress><span>O grupo consegue explicar por que a camada de saída tem aquele tamanho.</span></label><label class="check"><input type="checkbox" data-progress><span>Foram comparadas pelo menos duas taxas de aprendizado.</span></label></div>
+</section><section id="treino" class="chapter"><div class="eyebrow">Parte 10 · experimentação</div><h2>Treinamento completo, checkpoints e early stopping</h2><p class="lead">Treino não é apertar “run”. É um experimento controlado, com configuração, métricas, histórico e escolha de checkpoint baseada na validação — nunca no teste final.</p>
+<h3>Loop de alto nível</h3>
+<div class="codebox"><div class="codehead"><span>python</span><button class="copy" type="button">Copiar</button></div><pre><code>best_val = float(&quot;inf&quot;)
+patience = 5
+bad_epochs = 0
+
+for epoch in range(100):
+    train_loss = train_one_epoch(model, train_loader, optimizer, loss_fn)
+    val_loss = evaluate_loss(model, val_loader, loss_fn)
+
+    print(epoch, train_loss, val_loss)
+
+    if val_loss &lt; best_val:
+        best_val = val_loss
+        bad_epochs = 0
+        torch.save({
+            &quot;model&quot;: model.state_dict(),
+            &quot;epoch&quot;: epoch,
+            &quot;val_loss&quot;: val_loss,
+            &quot;config&quot;: config,
+        }, &quot;models/best.pt&quot;)
+    else:
+        bad_epochs += 1
+        if bad_epochs &gt;= patience:
+            break</code></pre></div>
+<h3>Diagnóstico pelas curvas</h3>
+<table><thead><tr><th>Padrão</th><th>Interpretação provável</th><th>Ação</th></tr></thead><tbody>
+<tr><td>Train e val altos</td><td>Underfitting</td><td>Treinar mais, melhorar features ou capacidade.</td></tr>
+<tr><td>Train cai; val sobe</td><td>Overfitting</td><td>Regularização, mais dados, augmentation, modelo menor, early stopping.</td></tr>
+<tr><td>Loss oscila/explode</td><td>LR alto, escala ruim, instabilidade</td><td>Reduzir LR, normalizar, inspecionar gradientes.</td></tr>
+<tr><td>Loss quase não muda</td><td>LR baixo, bug, gradiente bloqueado</td><td>Inspecionar pipeline e gradientes.</td></tr>
+</tbody></table>
+<aside class="callout danger"><strong>Nunca selecione o melhor modelo pelo teste</strong><div>Validation serve para escolher; test serve para estimar o resultado final depois das escolhas. Consultar o teste repetidamente transforma-o em validação disfarçada.</div></aside>
+</section><section id="metricas" class="chapter"><div class="eyebrow">Parte 11 · avaliação</div><h2>Métricas, matriz de confusão e análise de erros</h2><p class="lead">Uma única métrica não explica o comportamento da IA. O relatório deve combinar números globais com exemplos concretos de acerto e erro.</p>
+<h3>Classificação</h3>
+<div class="codebox"><div class="codehead"><span>python</span><button class="copy" type="button">Copiar</button></div><pre><code>from sklearn.metrics import classification_report, confusion_matrix
+print(classification_report(y_true, y_pred, digits=4))
+print(confusion_matrix(y_true, y_pred))</code></pre></div>
+<h3>Regressão</h3>
+<div class="codebox"><div class="codehead"><span>python</span><button class="copy" type="button">Copiar</button></div><pre><code>from sklearn.metrics import mean_absolute_error, mean_squared_error, r2_score
+mae = mean_absolute_error(y_true, y_pred)
+rmse = mean_squared_error(y_true, y_pred) ** 0.5
+r2 = r2_score(y_true, y_pred)</code></pre></div>
+<h3>Modelo de linguagem</h3><p>Registre loss/NLL ou perplexity e complemente com um conjunto reservado de prompts. “Parece bom” não é métrica. Para respostas curtas controladas, exact match/F1 de tokens pode ajudar; para geração aberta, use uma rubrica humana definida antes de olhar as respostas.</p>
+<h3>Análise obrigatória de erros</h3>
+<table><thead><tr><th>Exemplo</th><th>Esperado</th><th>Predito</th><th>Hipótese do erro</th><th>Ação possível</th></tr></thead><tbody><tr><td>...</td><td>...</td><td>...</td><td>Classe rara / contexto insuficiente / ruído</td><td>Mais dados / feature / arquitetura / não alterar</td></tr></tbody></table>
+<div class="checkpoint"><h4>Checkpoint do grupo</h4><label class="check"><input type="checkbox" data-progress><span>Métrica do baseline e do modelo principal aparecem lado a lado.</span></label><label class="check"><input type="checkbox" data-progress><span>Há pelo menos 10 erros analisados qualitativamente.</span></label><label class="check"><input type="checkbox" data-progress><span>O resultado final foi calculado uma vez no teste reservado após a escolha do checkpoint.</span></label><label class="check"><input type="checkbox" data-progress><span>Limitações e classes/subgrupos fracos foram documentados.</span></label></div>
+</section><section id="mlflow" class="chapter"><div class="eyebrow">Parte 12 · MLOps</div><h2>MLflow: rastrear experimentos em vez de confiar na memória</h2><p class="lead">Quando a terceira configuração é treinada, já fica difícil lembrar qual learning rate, arquitetura e dataset produziram cada checkpoint. O MLflow registra isso.</p>
+<h3>Iniciar painel local</h3>
+<div class="codebox"><div class="codehead"><span>PowerShell</span><button class="copy" type="button">Copiar</button></div><pre><code>mlflow ui --host 127.0.0.1 --port 5000</code></pre></div>
+<h3>Registrar uma run</h3>
+<div class="codebox"><div class="codehead"><span>python</span><button class="copy" type="button">Copiar</button></div><pre><code>import mlflow
+
+with mlflow.start_run():
+    mlflow.log_params({
+        &quot;lr&quot;: 1e-3,
+        &quot;batch_size&quot;: 64,
+        &quot;hidden&quot;: 64,
+        &quot;seed&quot;: 42,
+        &quot;dataset_version&quot;: &quot;v2&quot;
+    })
+
+    for epoch in range(epochs):
+        train_loss = train_one_epoch(...)
+        val_loss = evaluate_loss(...)
+        mlflow.log_metric(&quot;train_loss&quot;, train_loss, step=epoch)
+        mlflow.log_metric(&quot;val_loss&quot;, val_loss, step=epoch)
+
+    mlflow.log_artifact(&quot;reports/figures/curves.png&quot;)
+    mlflow.log_artifact(&quot;models/best.pt&quot;)</code></pre></div>
+<h3>Experimento científico mínimo</h3><p>Não altere cinco variáveis de uma vez. Compare runs com uma hipótese clara: arquitetura, learning rate, batch size, regularização ou feature. Registre o motivo da mudança.</p>
+<div class="checkpoint"><h4>Checkpoint do grupo</h4><label class="check"><input type="checkbox" data-progress><span>Pelo menos 3 runs comparáveis aparecem no MLflow.</span></label><label class="check"><input type="checkbox" data-progress><span>Cada run registra parâmetros e métrica de validação.</span></label><label class="check"><input type="checkbox" data-progress><span>A melhor run tem checkpoint/figura associado.</span></label></div>
+</section><section id="dvc" class="chapter"><div class="eyebrow">Parte 13 · MLOps + Engenharia de Dados</div><h2>DVC: versionar dados e pipeline sem colocar datasets no Git</h2><p class="lead">Git versiona código muito bem; datasets e checkpoints grandes exigem outra estratégia. DVC registra metadados e permite reproduzir a versão usada em cada experimento.</p>
+<h3>Inicialização e versionamento</h3>
+<div class="codebox"><div class="codehead"><span>PowerShell</span><button class="copy" type="button">Copiar</button></div><pre><code>dvc init
+dvc add data/raw
+
+git add data/raw.dvc .gitignore .dvc/
+git commit -m &quot;data: versiona dataset bruto com DVC&quot;</code></pre></div>
+<h3>Pipeline opcional, mas recomendado</h3>
+<div class="codebox"><div class="codehead"><span>YAML</span><button class="copy" type="button">Copiar</button></div><pre><code># dvc.yaml
+stages:
+  prepare:
+    cmd: python -m src.data.prepare
+    deps:
+      - src/data/prepare.py
+      - data/raw
+    outs:
+      - data/curated
+  train:
+    cmd: python -m src.training.train
+    deps:
+      - src/training/train.py
+      - data/curated
+    outs:
+      - models/best.pt
+    metrics:
+      - reports/metrics/validation.json</code></pre></div>
+<div class="codebox"><div class="codehead"><span>PowerShell</span><button class="copy" type="button">Copiar</button></div><pre><code>dvc repro
+dvc dag</code></pre></div>
+<aside class="callout warn"><strong>Remote opcional</strong><div>Para o projeto local, o grupo pode demonstrar DVC sem publicar dados sensíveis. Se usar remote, a origem deve ser autorizada e não expor dados privados.</div></aside>
+</section><section id="teste" class="chapter"><div class="eyebrow">Parte 14 · engenharia de software</div><h2>Testes: validar pipeline, shapes e invariantes</h2><p class="lead">Teste de IA não é apenas testar accuracy. O código deve falhar cedo quando esquema, shape, rótulo ou checkpoint estiver incorreto.</p>
+<div class="codebox"><div class="codehead"><span>python</span><button class="copy" type="button">Copiar</button></div><pre><code># tests/test_model.py
+import torch
+from src.models.net import MLP
+
+def test_model_output_shape():
+    model = MLP(n_features=12, n_classes=4)
+    x = torch.randn(5, 12)
+    out = model(x)
+    assert out.shape == (5, 4)
+
+def test_backward_creates_gradients():
+    model = MLP(12, 4)
+    x = torch.randn(5, 12)
+    y = torch.tensor([0,1,2,3,0])
+    loss = torch.nn.CrossEntropyLoss()(model(x), y)
+    loss.backward()
+    assert any(p.grad is not None for p in model.parameters())</code></pre></div>
+<div class="codebox"><div class="codehead"><span>PowerShell</span><button class="copy" type="button">Copiar</button></div><pre><code>pytest -q</code></pre></div>
+<h3>Testes recomendados</h3><ul><li>Schema dos dados.</li><li>Ausência de sobreposição indevida entre splits.</li><li>Shape de entrada/saída.</li><li>Uma etapa de backward produz gradientes.</li><li>Checkpoint salva e recarrega com a mesma inferência.</li><li>API rejeita entrada inválida.</li></ul>
+</section><section id="infer" class="chapter"><div class="eyebrow">Parte 15 · produto</div><h2>Inferência: transformar checkpoint em uma função previsível</h2><p class="lead">Treinamento e inferência são fases diferentes. Durante inferência: carregamos configuração, reconstruímos arquitetura, carregamos state_dict, usamos model.eval() e não calculamos gradientes.</p>
+<div class="codebox"><div class="codehead"><span>python</span><button class="copy" type="button">Copiar</button></div><pre><code>import torch
+from src.models.net import MLP
+
+ckpt = torch.load(&quot;models/best.pt&quot;, map_location=&quot;cpu&quot;, weights_only=True)
+model = MLP(**ckpt[&quot;model_args&quot;])
+model.load_state_dict(ckpt[&quot;model&quot;])
+model.eval()
+
+@torch.inference_mode()
+def predict(x):
+    logits = model(x)
+    return logits.softmax(dim=1)</code></pre></div>
+<aside class="callout ok"><strong>Reprodutibilidade do pré-processamento</strong><div>O mesmo scaler, vocabulário, tokenizer, mapeamento de classes ou transformação usado no treino deve ser aplicado na inferência. Salve esses artefatos com o modelo.</div></aside>
+</section><section id="api" class="chapter"><div class="eyebrow">Parte 16 · implantação</div><h2>API com FastAPI e contrato de entrada</h2><p class="lead">A API separa o modelo da interface e cria um contrato verificável. Ela deve validar dados, carregar o modelo uma vez e retornar saída mais metadados úteis.</p>
+<div class="codebox"><div class="codehead"><span>python</span><button class="copy" type="button">Copiar</button></div><pre><code># src/api/main.py
+from fastapi import FastAPI
+from pydantic import BaseModel, Field
+
+app = FastAPI(title=&quot;Minha IA de Nicho&quot;, version=&quot;1.0&quot;)
+
+class Input(BaseModel):
+    feature_a: float = Field(..., ge=0)
+    feature_b: float
+
+@app.get(&quot;/health&quot;)
+def health():
+    return {&quot;status&quot;: &quot;ok&quot;, &quot;model&quot;: &quot;best.pt&quot;}
+
+@app.post(&quot;/predict&quot;)
+def predict(body: Input):
+    # 1. montar features exatamente como no treino
+    # 2. converter para tensor
+    # 3. chamar modelo em inference_mode
+    # 4. converter saída para JSON
+    return {&quot;prediction&quot;: 0.73}</code></pre></div>
+<div class="codebox"><div class="codehead"><span>PowerShell</span><button class="copy" type="button">Copiar</button></div><pre><code>uvicorn src.api.main:app --reload --port 8000</code></pre></div>
+<p>Abra <span class="kbd">http://127.0.0.1:8000/docs</span> para testar o contrato gerado automaticamente.</p>
+</section><section id="interface" class="chapter"><div class="eyebrow">Parte 17 · experiência</div><h2>Interface mínima para demonstrar o caso de uso</h2><p class="lead">A interface existe para provar o uso real; não deve consumir a maior parte do projeto. Pode ser Streamlit, Gradio ou HTML simples consumindo a API.</p>
+<h3>HTML mínimo consumindo a API</h3>
+<div class="codebox"><div class="codehead"><span>HTML</span><button class="copy" type="button">Copiar</button></div><pre><code>&lt;!doctype html&gt;
+&lt;html lang=&quot;pt-BR&quot;&gt;
+&lt;body&gt;
+  &lt;input id=&quot;a&quot; type=&quot;number&quot; placeholder=&quot;Feature A&quot;&gt;
+  &lt;input id=&quot;b&quot; type=&quot;number&quot; placeholder=&quot;Feature B&quot;&gt;
+  &lt;button onclick=&quot;prever()&quot;&gt;Prever&lt;/button&gt;
+  &lt;pre id=&quot;saida&quot;&gt;&lt;/pre&gt;
+&lt;script&gt;
+async function prever(){
+  const body = {feature_a:+a.value, feature_b:+b.value};
+  const r = await fetch(&#x27;http://127.0.0.1:8000/predict&#x27;, {
+    method:&#x27;POST&#x27;, headers:{&#x27;Content-Type&#x27;:&#x27;application/json&#x27;},
+    body:JSON.stringify(body)
+  });
+  saida.textContent = JSON.stringify(await r.json(), null, 2);
+}
+&lt;/script&gt;
+&lt;/body&gt;&lt;/html&gt;</code></pre></div>
+<aside class="callout warn"><strong>Não maquie incerteza</strong><div>Se a saída é probabilística ou o modelo é fraco em um cenário, a interface deve refletir isso. Não converta um score de 0,51 em uma afirmação absoluta sem justificativa.</div></aside>
+</section><section id="docker" class="chapter"><div class="eyebrow">Parte 18 · MLOps</div><h2>Docker: empacotar a inferência</h2><p class="lead">Docker não melhora o modelo. Ele melhora a reprodutibilidade do ambiente de execução e reduz “na minha máquina funciona”.</p>
+<div class="codebox"><div class="codehead"><span>Dockerfile</span><button class="copy" type="button">Copiar</button></div><pre><code>FROM python:3.12-slim
+WORKDIR /app
+COPY requirements.txt .
+RUN pip install --no-cache-dir -r requirements.txt
+COPY src ./src
+COPY models ./models
+COPY artifacts ./artifacts
+EXPOSE 8000
+CMD [&quot;uvicorn&quot;, &quot;src.api.main:app&quot;, &quot;--host&quot;, &quot;0.0.0.0&quot;, &quot;--port&quot;, &quot;8000&quot;]</code></pre></div>
+<div class="codebox"><div class="codehead"><span>PowerShell</span><button class="copy" type="button">Copiar</button></div><pre><code>docker build -t minha-ia:1.0 .
+docker run --rm -p 8000:8000 minha-ia:1.0</code></pre></div>
+<h3>Checklist de imagem</h3><ul><li>Não incluir datasets crus se não forem necessários à inferência.</li><li>Não incluir `.env` com segredos.</li><li>Fixar dependências suficientes para reproduzir.</li><li>Testar `/health` após subir o container.</li></ul>
+</section><section id="aurora" class="chapter"><div class="eyebrow">Parte 19 · estudo de caso</div><h2>Aurora BR: conectando todos os conceitos</h2><p class="lead">A Aurora serve como um exemplo concreto de uma IA pequena de linguagem treinada com pesos próprios. O valor didático está no pipeline, inclusive nas limitações de generalização.</p>
+<div class="grid4">
+<div class="card"><h4>Dados</h4><p>Pares de pergunta/resposta em JSONL, separados em treino/validação/teste.</p></div>
+<div class="card"><h4>Tokenizer</h4><p>BPE treinado no corpus de treino, transformando texto em IDs.</p></div>
+<div class="card"><h4>Rede</h4><p>Transformer causal pequeno: embeddings, atenção multi-head, feed-forward, LayerNorm.</p></div>
+<div class="card"><h4>Treino</h4><p>Cross-entropy, autograd, AdamW, clipping, validação e checkpoints.</p></div>
+</div>
+<h3>Trecho conceitual equivalente ao coração do treino</h3>
+<div class="codebox"><div class="codehead"><span>python</span><button class="copy" type="button">Copiar</button></div><pre><code>optimizer.zero_grad(set_to_none=True)
+logits = model(x)
+loss = cross_entropy(logits, y)
+loss.backward()
+torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0)
+optimizer.step()</code></pre></div>
+<h3>Por que a Aurora não precisa ser “um ChatGPT”?</h3><p>Uma rede pequena pode demonstrar aprendizado real e ainda generalizar mal. Esse contraste é parte do conteúdo: bons resultados de treino/validação não garantem robustez fora da distribuição. Os grupos devem aprender a medir, documentar e respeitar o limite do próprio modelo.</p>
+<aside class="callout warn"><strong>Camadas externas não são pesos</strong><div>RAG, regras, calculadoras e pós-processamento podem melhorar um produto, mas não devem ser confundidos com conhecimento aprendido pelos pesos. Se o grupo usar uma camada externa, deve identificar claramente o que é rede e o que é engenharia de aplicação.</div></aside>
+</section><section id="etica" class="chapter"><div class="eyebrow">Parte 20 · responsabilidade</div><h2>Privacidade, viés, segurança e limites</h2><p class="lead">Uma IA de nicho pode afetar pessoas mesmo sendo um projeto acadêmico. O grupo deve tratar dados e comunicação de resultados com responsabilidade.</p>
+<table><thead><tr><th>Risco</th><th>Pergunta</th><th>Ação mínima</th></tr></thead><tbody>
+<tr><td>Privacidade</td><td>Os dados identificam pessoas?</td><td>Anonimizar/minimizar; não publicar dados privados.</td></tr>
+<tr><td>Viés</td><td>Classes ou grupos estão sub-representados?</td><td>Medir distribuição e resultados por subgrupo quando apropriado.</td></tr>
+<tr><td>Licença</td><td>Podemos usar/republicar esses dados?</td><td>Registrar fonte e termos de uso.</td></tr>
+<tr><td>Uso indevido</td><td>Uma previsão errada pode causar dano?</td><td>Adicionar limites e não apresentar protótipo como sistema de decisão final.</td></tr>
+<tr><td>Alucinação</td><td>Modelo generativo inventa fatos?</td><td>Limitar escopo, medir casos, sinalizar incerteza e fontes externas separadamente.</td></tr>
+</tbody></table>
+<div class="checkpoint"><h4>Checkpoint do grupo</h4><label class="check"><input type="checkbox" data-progress><span>Existe uma seção “Riscos e limitações” no README.</span></label><label class="check"><input type="checkbox" data-progress><span>Dados sensíveis não estão no repositório.</span></label><label class="check"><input type="checkbox" data-progress><span>O grupo sabe dizer em quais cenários o modelo NÃO deve ser usado.</span></label></div></section><section id="repro" class="chapter"><div class="eyebrow">Parte 21 · auditoria final</div><h2>Reproduzir do zero em uma pasta limpa</h2><p class="lead">A melhor prova de MLOps é simples: clonar o repositório em um diretório novo e seguir apenas o README. Se faltar uma etapa “que só alguém do grupo sabe”, a entrega ainda depende de memória humana.</p>
+<h3>Teste de reprodução</h3>
+<div class="codebox"><div class="codehead"><span>PowerShell</span><button class="copy" type="button">Copiar</button></div><pre><code>git clone &lt;URL_DO_REPOSITORIO&gt; auditoria-ia
+cd auditoria-ia
+py -3.12 -m venv .venv
+.\.venv\Scripts\Activate.ps1
+pip install -r requirements.txt
+
+dvc pull       # apenas se houver remote configurado
+dvc repro      # ou executar os comandos documentados
+pytest -q
+uvicorn src.api.main:app --port 8000</code></pre></div>
+<h3>O README deve responder</h3><ul><li>Qual é o problema?</li><li>Qual é a fonte dos dados?</li><li>Como preparar ambiente?</li><li>Como reproduzir dados?</li><li>Como treinar?</li><li>Como avaliar?</li><li>Qual checkpoint foi selecionado e por quê?</li><li>Como iniciar a demo?</li><li>Quais limitações são conhecidas?</li></ul>
+</section><section id="entregas" class="chapter"><div class="eyebrow">Parte 22 · avaliação acadêmica</div><h2>Entregáveis finais e evidências</h2><p class="lead">A entrega deve permitir avaliar tanto a IA quanto o processo de engenharia. Não basta enviar um ZIP com uma tela funcionando.</p>
+<h3>Pacote final</h3>
+<table><thead><tr><th>Artefato</th><th>Obrigatório</th><th>Conteúdo</th></tr></thead><tbody>
+<tr><td>GitHub</td><td>Sim</td><td>Histórico de commits, código, testes, README.</td></tr>
+<tr><td>Dataset/manifesto</td><td>Sim</td><td>Origem, licença, esquema, splits, limitações; dados podem ficar fora do Git.</td></tr>
+<tr><td>Checkpoint</td><td>Sim</td><td>Pesos treinados pelo grupo + configuração.</td></tr>
+<tr><td>MLflow</td><td>Sim</td><td>Runs comparadas ou export/evidências.</td></tr>
+<tr><td>DVC</td><td>Sim</td><td>Dataset/pipeline versionado; remote se adequado.</td></tr>
+<tr><td>Relatório</td><td>Sim</td><td>Problema, dados, modelo, experimentos, métricas, erros, ética, limitações.</td></tr>
+<tr><td>API/interface</td><td>Sim</td><td>Demonstração do uso real.</td></tr>
+<tr><td>Docker</td><td>Sim</td><td>Inferência empacotada ou justificativa técnica aprovada.</td></tr>
+<tr><td>Apresentação</td><td>Sim</td><td>Defesa do processo e demo.</td></tr>
+</tbody></table>
+<h3>Evidências que devem aparecer no relatório</h3><ul><li>Print/figura da distribuição dos dados.</li><li>Baseline.</li><li>Arquitetura e número de parâmetros.</li><li>Curvas train × validation.</li><li>Print/export de runs do MLflow.</li><li>Versão DVC/hash dos dados.</li><li>Métrica final no teste reservado.</li><li>Matriz de confusão ou gráfico de resíduos, conforme a tarefa.</li><li>Exemplos de erros.</li><li>API/interface funcionando.</li></ul>
+<div class="checkpoint"><h4>Checkpoint do grupo</h4><label class="check"><input type="checkbox" data-progress><span>Todos os artefatos finais existem e têm nomes claros.</span></label><label class="check"><input type="checkbox" data-progress><span>O relatório contém evidências, não apenas descrição.</span></label><label class="check"><input type="checkbox" data-progress><span>Um colega externo ao grupo consegue executar a demo com o README.</span></label></div></section><section id="rubrica" class="chapter"><div class="eyebrow">Parte 23 · critérios</div><h2>Rubrica sugerida de avaliação — 100 pontos</h2><p class="lead">O resultado final importa, mas uma nota alta exige domínio do processo. Um modelo com métrica excelente e metodologia inválida não deve superar um trabalho tecnicamente íntegro.</p>
+<table class="rubric"><thead><tr><th>Critério</th><th>Pontos</th><th>Evidência</th></tr></thead><tbody>
+<tr><td>Problema e nicho bem definidos</td><td>8</td><td>Usuário, entrada, saída, métrica e hipótese.</td></tr>
+<tr><td>Engenharia e qualidade dos dados</td><td>14</td><td>Linhagem, split correto, validação, leakage, manifesto.</td></tr>
+<tr><td>Fundamentos e baseline</td><td>10</td><td>Regressão/gradient descent ou baseline equivalente explicado.</td></tr>
+<tr><td>Rede neural e implementação PyTorch</td><td>18</td><td>Pesos próprios, arquitetura coerente, forward/backward compreendidos.</td></tr>
+<tr><td>Experimentos e avaliação</td><td>18</td><td>Validação, métricas, curvas, análise de erros e teste reservado.</td></tr>
+<tr><td>MLOps</td><td>16</td><td>Git, ambiente, DVC, MLflow, checkpoint, reprodutibilidade.</td></tr>
+<tr><td>Produto e engenharia</td><td>8</td><td>Testes, API/interface, Docker e inferência consistente.</td></tr>
+<tr><td>Ética, limitações e documentação</td><td>4</td><td>Riscos, dados, limites de uso.</td></tr>
+<tr><td>Defesa e demonstração</td><td>4</td><td>Todos explicam decisões e demonstram sem depender de “caixa-preta”.</td></tr>
+</tbody></table>
+<aside class="callout danger"><strong>Fatores que invalidam a proposta “do zero”</strong><div>Usar como núcleo um modelo pré-treinado sem autorização; treinar no conjunto de teste; fabricar métricas; publicar dados privados; ou não conseguir identificar quais pesos foram efetivamente treinados pelo grupo.</div></aside></section><section id="defesa" class="chapter"><div class="eyebrow">Parte 24 · apresentação</div><h2>Perguntas para a defesa técnica</h2><p class="lead">A apresentação deve revelar entendimento. Qualquer integrante pode ser chamado a explicar um ponto do pipeline.</p>
+<div class="grid2">
+<div class="card"><h3>Dados</h3><ol><li>Qual é a unidade de um exemplo?</li><li>Como vocês evitaram leakage?</li><li>Por que esse split é adequado?</li><li>Que viés há na coleta?</li></ol></div>
+<div class="card"><h3>Rede</h3><ol><li>Qual shape entra e sai?</li><li>Quantos parâmetros?</li><li>Onde a não linearidade aparece?</li><li>O que loss.backward() produz?</li></ol></div>
+<div class="card"><h3>Treino</h3><ol><li>Por que esse learning rate?</li><li>Qual checkpoint foi escolhido?</li><li>Há overfitting?</li><li>Qual experimento falhou e o que aprenderam?</li></ol></div>
+<div class="card"><h3>Avaliação/MLOps</h3><ol><li>O baseline foi superado?</li><li>Quando o teste final foi aberto?</li><li>Como reproduzir a versão dos dados?</li><li>Como rastrear o modelo até a run que o gerou?</li></ol></div>
+</div>
+</section><section id="checklist" class="chapter"><div class="eyebrow">Parte 25 · antes de entregar</div><h2>Checklist mestre</h2><p class="lead">Marque somente o que o grupo consegue demonstrar. O navegador salva estas marcações localmente neste computador.</p>
+<div class="checkpoint">
+<h4>Ciência e dados</h4>
+<label class="check"><input type="checkbox" data-progress><span>Problema, usuário, entrada, saída e métrica estão definidos.</span></label>
+<label class="check"><input type="checkbox" data-progress><span>Dataset tem origem, licença/permissão e limitações documentadas.</span></label>
+<label class="check"><input type="checkbox" data-progress><span>Split não possui leakage conhecido e teste foi reservado.</span></label>
+<label class="check"><input type="checkbox" data-progress><span>Baseline foi executado e registrado.</span></label>
+<h4>Deep Learning</h4>
+<label class="check"><input type="checkbox" data-progress><span>Pesos principais começam aleatórios.</span></label>
+<label class="check"><input type="checkbox" data-progress><span>Arquitetura, shapes e parâmetros estão documentados.</span></label>
+<label class="check"><input type="checkbox" data-progress><span>Forward, loss, backward e optimizer.step() são explicáveis.</span></label>
+<label class="check"><input type="checkbox" data-progress><span>Curvas de treino e validação foram produzidas.</span></label>
+<h4>MLOps e produto</h4>
+<label class="check"><input type="checkbox" data-progress><span>Git, requirements e README permitem recriar ambiente.</span></label>
+<label class="check"><input type="checkbox" data-progress><span>DVC registra a versão dos dados/pipeline.</span></label>
+<label class="check"><input type="checkbox" data-progress><span>MLflow registra experimentos.</span></label>
+<label class="check"><input type="checkbox" data-progress><span>Checkpoint selecionado tem configuração e métrica vinculadas.</span></label>
+<label class="check"><input type="checkbox" data-progress><span>Testes automatizados passam.</span></label>
+<label class="check"><input type="checkbox" data-progress><span>API/interface executa inferência real do checkpoint.</span></label>
+<label class="check"><input type="checkbox" data-progress><span>Docker inicia a inferência ou há justificativa aprovada.</span></label>
+<h4>Conclusão</h4>
+<label class="check"><input type="checkbox" data-progress><span>Teste reservado foi executado após seleção do modelo.</span></label>
+<label class="check"><input type="checkbox" data-progress><span>Erros e limitações são discutidos de forma explícita.</span></label>
+<label class="check"><input type="checkbox" data-progress><span>Uma pessoa de fora do grupo reproduziu a demo usando o README.</span></label>
+</div>
+</section><section id="comandos" class="chapter"><div class="eyebrow">Apêndice A</div><h2>Folha de comandos rápidos</h2><p class="lead">Use como referência. Entender o comando continua sendo responsabilidade do grupo.</p>
+<h3>Ambiente</h3><div class="codebox"><div class="codehead"><span>PowerShell</span><button class="copy" type="button">Copiar</button></div><pre><code>py -3.12 -m venv .venv
+.\.venv\Scripts\Activate.ps1
+pip install -r requirements.txt</code></pre></div>
+<h3>Git</h3><div class="codebox"><div class="codehead"><span>PowerShell</span><button class="copy" type="button">Copiar</button></div><pre><code>git status
+git add .
+git commit -m &quot;feat: adiciona primeiro treinamento&quot;
+git log --oneline --graph --decorate -10</code></pre></div>
+<h3>DVC</h3><div class="codebox"><div class="codehead"><span>PowerShell</span><button class="copy" type="button">Copiar</button></div><pre><code>dvc status
+dvc repro
+dvc dag</code></pre></div>
+<h3>MLflow</h3><div class="codebox"><div class="codehead"><span>PowerShell</span><button class="copy" type="button">Copiar</button></div><pre><code>mlflow ui --host 127.0.0.1 --port 5000</code></pre></div>
+<h3>Testes</h3><div class="codebox"><div class="codehead"><span>PowerShell</span><button class="copy" type="button">Copiar</button></div><pre><code>pytest -q</code></pre></div>
+<h3>API</h3><div class="codebox"><div class="codehead"><span>PowerShell</span><button class="copy" type="button">Copiar</button></div><pre><code>uvicorn src.api.main:app --reload --port 8000</code></pre></div>
+<h3>Docker</h3><div class="codebox"><div class="codehead"><span>PowerShell</span><button class="copy" type="button">Copiar</button></div><pre><code>docker build -t minha-ia:1.0 .
+docker run --rm -p 8000:8000 minha-ia:1.0</code></pre></div>
+</section><section id="erros" class="chapter"><div class="eyebrow">Apêndice B</div><h2>Mapa de erros comuns</h2><p class="lead">Quando algo quebrar, diagnostique a camada correta em vez de alterar o modelo aleatoriamente.</p>
+<table><thead><tr><th>Sintoma</th><th>Onde olhar primeiro</th></tr></thead><tbody>
+<tr><td>Loss = NaN</td><td>Learning rate, dados com NaN/inf, normalização, gradientes.</td></tr>
+<tr><td>Accuracy alta demais desde o início</td><td>Leakage, duplicatas entre splits, target escondido nas features.</td></tr>
+<tr><td>Treino bom, teste péssimo</td><td>Overfitting, shift de distribuição, split inadequado.</td></tr>
+<tr><td>Treino não melhora</td><td>Labels, dtype, loss, optimizer, gradientes, LR, bug no Dataset.</td></tr>
+<tr><td>Checkpoint recarregado muda saída</td><td>model.eval(), preprocessing, dropout, scaler/tokenizer, config.</td></tr>
+<tr><td>API funciona mas resultado difere do notebook</td><td>Pipeline de pré-processamento não é idêntico.</td></tr>
+<tr><td>Modelo de texto repete palavras</td><td>Dataset pequeno, geração, contexto, overfitting, tokenizer.</td></tr>
+<tr><td>CNN memoriza treino</td><td>Poucas imagens, duplicatas, augmentation insuficiente, rede grande.</td></tr>
+<tr><td>MLflow mostra runs sem comparação justa</td><td>Mudanças simultâneas demais ou dataset diferente sem registro.</td></tr>
+</tbody></table>
+</section><section id="modelo-readme" class="chapter"><div class="eyebrow">Apêndice C</div><h2>Modelo de README para o repositório</h2><p class="lead">Copie a estrutura, mas preencha com o projeto real do grupo. Não entregue campos vazios.</p>
+<div class="codebox"><div class="codehead"><span>Markdown</span><button class="copy" type="button">Copiar</button></div><pre><code># Nome da IA
+
+## 1. Problema e usuário
+Descrição objetiva do nicho, entrada, saída e decisão apoiada.
+
+## 2. Dados
+Fonte, licença/permissão, quantidade, esquema, qualidade, split e limitações.
+
+## 3. Baseline
+Método, configuração e métrica.
+
+## 4. Arquitetura neural
+Camadas, parâmetros, shapes e justificativa.
+
+## 5. Treinamento
+Loss, optimizer, learning rate, batch, epochs/steps, seed e hardware.
+
+## 6. Experimentos
+Tabela das principais runs e link/evidência do MLflow.
+
+## 7. Avaliação
+Validação, checkpoint selecionado, teste reservado e análise de erros.
+
+## 8. MLOps
+Git, DVC, MLflow, testes, artefatos e reprodução.
+
+## 9. Como executar
+Comandos exatos para instalar, preparar dados, treinar, avaliar e iniciar a demo.
+
+## 10. Limitações e uso responsável
+Onde funciona, onde falha e onde NÃO deve ser usado.
+
+## 11. Equipe
+Integrantes e contribuições.</code></pre></div>
+</section>
+<footer class="footer"><strong>Princípio final:</strong> a IA não precisa impressionar pelo tamanho. Ela precisa demonstrar que o grupo consegue transformar dados em aprendizado mensurável, justificar cada decisão e reproduzir o resultado.</footer></main></div><div id="printReport" class="print-report" aria-hidden="true"></div><script>
+const STORAGE_KEY='ia-zero-state-v3';
+const PREVIOUS_STORAGE_KEY='ia-zero-state-v2';
+const LEGACY_KEY='ia-zero-progress';
+const boxes=[...document.querySelectorAll('[data-progress]')];
+const studentName=document.querySelector('#studentName');
+const className=document.querySelector('#className');
+const groupName=document.querySelector('#groupName');
+const members=document.querySelector('#members');
+const saveStatus=document.querySelector('#saveStatus');
+const printReport=document.querySelector('#printReport');
+const excludedWorkspaces=new Set(['comandos','erros','modelo-readme']);
+
+const GUIDING_QUESTIONS={
+  visao:'Qual problema real o grupo pretende resolver, para quem, e por que uma IA é adequada para esse problema?',
+  cronograma:'Como o grupo distribuiu responsabilidades e quais evidências pretende entregar em cada semana?',
+  ambiente:'Como o ambiente foi preparado para ser reproduzível? Registre Python, PyTorch, Git, ambiente virtual e estrutura do repositório.',
+  problema:'Qual é a entrada, a saída esperada, a unidade de predição e a métrica de sucesso da IA?',
+  dados:'De onde vêm os dados, quais problemas de qualidade foram encontrados e como o grupo evitou vazamento entre treino, validação e teste?',
+  baseline:'Qual baseline foi construído e qual resultado ele obteve? Por que ele é uma referência justa para comparar a rede neural?',
+  rede:'Descreva a rede construída pelo grupo: camadas, ativações, parâmetros e o caminho forward → loss → backward → atualização dos pesos.',
+  dataloader:'Como Dataset, DataLoader, batch, epoch, shuffle e seed foram configurados? O que isso muda no treinamento?',
+  trilhas:'Qual trilha de IA foi escolhida e por que essa arquitetura combina com o problema e os dados?',
+  'trilha-reg':'Se o projeto é de regressão: quais features entram na rede, qual valor é previsto e quais métricas serão usadas?',
+  'trilha-cls':'Se o projeto é de classificação: quais classes existem, como está o balanceamento e como a saída da rede será interpretada?',
+  'trilha-visao':'Se o projeto usa imagens: como elas foram padronizadas, quais convoluções foram usadas e quais transformações são permitidas?',
+  'trilha-rec':'Se o projeto é de recomendação: quais entidades recebem embeddings e como positivos/negativos são formados no treino?',
+  'trilha-nlp':'Se o projeto usa linguagem: como o texto é tokenizado, qual contexto máximo foi escolhido e como o modelo gera ou classifica texto?',
+  loss:'Qual função de perda foi escolhida e por que ela é coerente com a tarefa? Explique o que significa a loss diminuir.',
+  treino:'Quais hiperparâmetros foram usados no melhor treino e qual checkpoint foi selecionado? Registre sinais de overfitting ou underfitting.',
+  metricas:'Quais métricas foram usadas na validação e no teste reservado? Mostre pelo menos um erro real e explique o que ele revela.',
+  mlflow:'Quais experimentos foram registrados no MLflow e qual hipótese foi testada em cada mudança?',
+  dvc:'Quais arquivos/dados são versionados pelo DVC e como outra pessoa reproduz exatamente a versão usada no melhor modelo?',
+  teste:'Quais testes automatizados ou verificações foram criados para dados, shapes, treino e inferência?',
+  infer:'Como o checkpoint vira uma função de inferência estável? Quais pré-processamentos precisam ser idênticos aos do treino?',
+  api:'Qual contrato da API foi definido? Registre endpoint, entrada, saída e pelo menos um exemplo de chamada.',
+  interface:'Como a interface demonstra o caso de uso real sem esconder as limitações do modelo?',
+  docker:'Como o projeto foi empacotado no Docker e quais comandos reproduzem a execução em outra máquina?',
+  aurora:'Que conceito observado na Aurora ajudou o grupo a compreender ou justificar uma decisão do próprio projeto?',
+  etica:'Quais riscos de privacidade, viés, uso indevido ou erro existem no nicho escolhido e quais limites o grupo definiu?',
+  repro:'Uma pessoa com uma pasta limpa consegue reproduzir dados, treino, avaliação e demo? Registre o teste de reprodução e o que precisou ser corrigido.',
+  entregas:'Quais artefatos finais já estão prontos e quais ainda faltam? Inclua links ou caminhos quando existirem.',
+  rubrica:'Em quais critérios da rubrica o grupo já possui evidência concreta e quais ainda precisam ser fortalecidos?',
+  defesa:'Quais decisões técnicas o grupo considera mais importantes para defender oralmente e quais evidências sustentam essas decisões?',
+  checklist:'Quais itens do checklist mestre ainda impedem a entrega final e qual é o plano para resolvê-los?'
+};
+
+const WEEKS={
+  1:{title:'Semana 1 — Problema, dados e baseline',goal:'Definir o problema, preparar o ambiente, caracterizar os dados, estabelecer split e construir uma linha de base mensurável.',sections:['visao','cronograma','ambiente','problema','dados','baseline']},
+  2:{title:'Semana 2 — Engenharia de dados + rede mínima',goal:'Construir pipeline reproduzível, DataLoader, arquitetura apropriada ao nicho e executar o primeiro treinamento funcional.',sections:['rede','dataloader','trilhas','trilha-reg','trilha-cls','trilha-visao','trilha-rec','trilha-nlp']},
+  3:{title:'Semana 3 — Experimentos e melhoria',goal:'Medir, comparar experimentos, controlar overfitting/underfitting e versionar dados e runs com MLOps.',sections:['loss','treino','metricas','mlflow','dvc','teste']},
+  4:{title:'Semana 4 — Produto de IA',goal:'Transformar o melhor checkpoint em inferência reproduzível, API/interface utilizável e ambiente empacotado.',sections:['infer','api','interface','docker']},
+  5:{title:'Semana 5 — Auditoria, documentação e apresentação',goal:'Reproduzir do zero, revisar ética e limitações, fechar evidências, documentação e preparar a defesa técnica.',sections:['aurora','etica','repro','entregas','rubrica','defesa','checklist']}
+};
+
+function ensureWorkspaces(){
+  document.querySelectorAll('.chapter').forEach(section=>{
+    if(excludedWorkspaces.has(section.id)||section.querySelector('.workspace')) return;
+    const title=section.querySelector('h2')?.textContent?.trim()||section.id;
+    const q=GUIDING_QUESTIONS[section.id]||`Qual decisão o grupo tomou nesta etapa e qual evidência demonstra que ela funciona?`;
+    const box=document.createElement('div');
+    box.className='workspace';
+    box.innerHTML=`<h4>✍️ Registro do grupo — ${title}</h4><div class="workspace-question"><strong>Pergunta da etapa:</strong> ${q}</div><textarea data-answer="${section.id}" placeholder="Responda com decisões, resultados, métricas, dificuldades, evidências e links relevantes..."></textarea><div class="workspace-meta"><span>Salvo automaticamente neste navegador.</span><span data-count="${section.id}">0 caracteres</span></div>`;
+    section.appendChild(box);
+  });
+}
+ensureWorkspaces();
+const answers=[...document.querySelectorAll('[data-answer]')];
+
+function snapshot(){
+  const ans={};
+  answers.forEach(a=>ans[a.dataset.answer]=a.value);
+  return {
+    format:'super-tutorial-ia-zero',version:3,savedAt:new Date().toISOString(),
+    studentName:studentName.value,className:className.value,groupName:groupName.value,members:members.value,
+    checkpoints:boxes.map(b=>b.checked),answers:ans
+  };
+}
+function setStatus(msg){saveStatus.textContent=msg;}
+function updateProgress(save=true){
+  const done=boxes.filter(b=>b.checked).length;
+  const pct=boxes.length?Math.round(done*100/boxes.length):0;
+  document.querySelector('#progressFill').style.width=pct+'%';
+  document.querySelector('#progressMeta').textContent=`${done}/${boxes.length} checkpoints (${pct}%)`;
+  if(save) saveLocal();
+}
+function updateCount(a){const el=document.querySelector(`[data-count="${a.dataset.answer}"]`);if(el)el.textContent=`${a.value.length} caracteres`;}
+let saveTimer;
+function saveLocal(){
+  clearTimeout(saveTimer);
+  saveTimer=setTimeout(()=>{
+    localStorage.setItem(STORAGE_KEY,JSON.stringify(snapshot()));
+    const now=new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'});
+    setStatus(`Autosave local realizado às ${now}. Em PC compartilhado, salve o .json antes de sair.`);
+  },180);
+}
+function applyState(data){
+  if(!data||typeof data!=='object')throw new Error('Arquivo inválido.');
+  if(Array.isArray(data.checkpoints))boxes.forEach((b,i)=>b.checked=!!data.checkpoints[i]);
+  if(typeof data.studentName==='string')studentName.value=data.studentName;
+  if(typeof data.className==='string')className.value=data.className;
+  if(typeof data.groupName==='string')groupName.value=data.groupName;
+  if(typeof data.members==='string')members.value=data.members;
+  if(data.answers&&typeof data.answers==='object')answers.forEach(a=>{if(typeof data.answers[a.dataset.answer]==='string')a.value=data.answers[a.dataset.answer];updateCount(a);});
+  updateProgress(false);localStorage.setItem(STORAGE_KEY,JSON.stringify(snapshot()));
+}
+function restoreLocal(){
+  try{
+    for(const key of [STORAGE_KEY,PREVIOUS_STORAGE_KEY]){
+      const raw=localStorage.getItem(key);if(raw){applyState(JSON.parse(raw));setStatus(key===STORAGE_KEY?'Progresso restaurado deste navegador.':'Progresso da versão anterior recuperado e atualizado. Salve um novo .json.');return;}
+    }
+    const legacy=JSON.parse(localStorage.getItem(LEGACY_KEY)||'[]');
+    if(Array.isArray(legacy)&&legacy.length){boxes.forEach((b,i)=>b.checked=!!legacy[i]);updateProgress(false);setStatus('Checkpoints da versão antiga recuperados. Salve um novo arquivo .json.');}
+  }catch(e){setStatus('Não foi possível restaurar o autosave local.');}
+}
+restoreLocal();
+answers.forEach(a=>{updateCount(a);a.addEventListener('input',()=>{updateCount(a);saveLocal();});});
+boxes.forEach(b=>b.addEventListener('change',()=>updateProgress(true)));
+[studentName,className,groupName,members].forEach(el=>el.addEventListener('input',saveLocal));updateProgress(false);
+
+function downloadBlob(content,type,filename){
+  const blob=new Blob([content],{type});const url=URL.createObjectURL(blob);
+  const a=document.createElement('a');a.href=url;a.download=filename;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
+}
+function slug(v,fallback='grupo-ia'){const base=(v||fallback).normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-zA-Z0-9_-]+/g,'-').replace(/^-+|-+$/g,'').toLowerCase();return base||fallback;}
+function safeName(){return slug(groupName.value);}
+
+document.querySelector('#saveProgressBtn').addEventListener('click',()=>{
+  const data=snapshot();downloadBlob(JSON.stringify(data,null,2),'application/json',`${slug(studentName.value,'aluno')}-${safeName()}-progresso-ia.json`);setStatus('Arquivo de progresso baixado. Guarde-o fora deste computador.');
+});
+const fileInput=document.querySelector('#progressFileInput');
+document.querySelector('#loadProgressBtn').addEventListener('click',()=>fileInput.click());
+fileInput.addEventListener('change',async()=>{const file=fileInput.files?.[0];if(!file)return;try{const data=JSON.parse(await file.text());applyState(data);setStatus(`Progresso carregado de “${file.name}”.`);}catch(e){alert('Não foi possível carregar este arquivo de progresso. Verifique se ele foi exportado por este tutorial.');}fileInput.value='';});
+
+document.querySelector('#exportAnswersBtn').addEventListener('click',()=>{
+  const state=snapshot();let md=`# Caderno do Projeto — IA de Nicho do Zero\n\n**Aluno:** ${state.studentName||'Não informado'}  \n**Turma:** ${state.className||'Não informada'}  \n**Grupo/projeto:** ${state.groupName||'Não informado'}  \n**Integrantes:** ${state.members||'Não informados'}  \n**Exportado em:** ${new Date().toLocaleString('pt-BR')}\n\n`;
+  document.querySelectorAll('.chapter').forEach(section=>{const a=section.querySelector('[data-answer]');if(!a)return;const title=section.querySelector('h2')?.textContent?.trim()||section.id;const q=GUIDING_QUESTIONS[section.id]||'';md+=`## ${title}\n\n**Pergunta:** ${q}\n\n**Resposta:**\n${a.value.trim()||'_Sem registro._'}\n\n`;});
+  const done=boxes.filter(b=>b.checked).length;md+=`---\n\nCheckpoints concluídos: **${done}/${boxes.length}**.\n`;downloadBlob(md,'text/markdown;charset=utf-8',`${slug(studentName.value,'aluno')}-${safeName()}-caderno-completo.md`);setStatus('Caderno completo exportado em Markdown.');
+});
+
+document.querySelector('#clearLocalBtn').addEventListener('click',()=>{
+  if(!confirm('Limpar deste computador identificação, respostas e checkpoints salvos localmente? Salve o .json antes se quiser continuar depois.'))return;
+  [STORAGE_KEY,PREVIOUS_STORAGE_KEY,LEGACY_KEY].forEach(k=>localStorage.removeItem(k));studentName.value='';className.value='';groupName.value='';members.value='';boxes.forEach(b=>b.checked=false);answers.forEach(a=>{a.value='';updateCount(a);});updateProgress(false);setStatus('Dados locais removidos deste computador.');
+});
+
+function escapeHtml(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#039;'}[c]));}
+function completedChecksFor(sectionId){
+  const section=document.getElementById(sectionId);if(!section)return[];
+  return [...section.querySelectorAll('[data-progress]')].filter(b=>b.checked).map(b=>b.closest('.check')?.textContent?.trim()||'Checkpoint concluído');
+}
+function validateIdentity(){
+  const missing=[];if(!studentName.value.trim())missing.push('Nome do aluno');if(!className.value.trim())missing.push('Turma');if(!groupName.value.trim())missing.push('Grupo/projeto');
+  if(missing.length){alert('Antes de gerar o PDF, preencha: '+missing.join(', ')+'.');return false;}return true;
+}
+let oldTitle=document.title;
+function buildWeekReport(weekNum){
+  if(!validateIdentity())return false;
+  const week=WEEKS[weekNum];if(!week)return false;
+  const entries=[];
+  let weekTotal=0,weekDone=0;
+  week.sections.forEach(id=>{
+    const section=document.getElementById(id);if(!section)return;
+    const sectionBoxes=[...section.querySelectorAll('[data-progress]')];weekTotal+=sectionBoxes.length;weekDone+=sectionBoxes.filter(b=>b.checked).length;
+    const a=section.querySelector('[data-answer]');const answer=a?.value?.trim()||'';const checks=completedChecksFor(id);
+    if(!answer&&!checks.length)return; // omite etapas vazias para o PDF ficar limpo
+    entries.push({title:section.querySelector('h2')?.textContent?.trim()||id,question:GUIDING_QUESTIONS[id]||'',answer,checks});
+  });
+  const entriesHtml=entries.length?entries.map(e=>`<section class="report-entry"><h2>${escapeHtml(e.title)}</h2><div class="report-q">Pergunta da etapa: ${escapeHtml(e.question)}</div><div class="report-a">${e.answer?escapeHtml(e.answer):'<span class="report-empty">Sem resposta escrita; somente checkpoints registrados.</span>'}</div>${e.checks.length?`<div><strong>Checkpoints concluídos nesta etapa:</strong><ul class="report-checks">${e.checks.map(c=>`<li>${escapeHtml(c)}</li>`).join('')}</ul></div>`:''}</section>`).join(''):`<p class="report-empty">Ainda não há respostas ou checkpoints concluídos registrados para esta semana.</p>`;
+  const pct=weekTotal?Math.round(weekDone*100/weekTotal):0;
+  printReport.innerHTML=`<div class="report-sheet"><header class="report-head"><span class="week-tag">Entrega semanal · Projeto Integrador de IA</span><h1>${escapeHtml(week.title)}</h1><div class="report-meta"><div><strong>Aluno:</strong> ${escapeHtml(studentName.value)}</div><div><strong>Turma:</strong> ${escapeHtml(className.value)}</div><div><strong>Grupo/projeto:</strong> ${escapeHtml(groupName.value)}</div><div><strong>Integrantes:</strong> ${escapeHtml(members.value||'—')}</div></div><div class="report-goal"><strong>Meta da semana:</strong> ${escapeHtml(week.goal)}</div><div class="report-summary"><span><strong>Checkpoints da semana:</strong> ${weekDone}/${weekTotal} (${pct}%)</span><span><strong>Gerado em:</strong> ${escapeHtml(new Date().toLocaleString('pt-BR'))}</span></div></header>${entriesHtml}<footer class="report-footer">Super Tutorial — IA de Nicho do Zero · Entrega gerada a partir do caderno digital do projeto. Etapas sem registro foram omitidas automaticamente.</footer></div>`;
+  printReport.setAttribute('aria-hidden','false');
+  document.body.classList.add('week-report-print');
+  oldTitle=document.title;
+  document.title=`${slug(studentName.value,'aluno')}-${slug(className.value,'turma')}-semana-${weekNum}-ia`;
+  return true;
+}
+function cleanupWeekPrint(){document.body.classList.remove('week-report-print');printReport.setAttribute('aria-hidden','true');document.title=oldTitle;}
+window.addEventListener('afterprint',cleanupWeekPrint);
+document.querySelectorAll('[data-print-week]').forEach(btn=>btn.addEventListener('click',()=>{const n=Number(btn.dataset.printWeek);if(!buildWeekReport(n))return;setStatus(`Relatório da Semana ${n} preparado. Na janela de impressão, escolha “Salvar como PDF”.`);setTimeout(()=>window.print(),80);}));
+
+document.querySelectorAll('.copy').forEach(btn=>btn.addEventListener('click',async()=>{const text=btn.closest('.codebox').querySelector('code').innerText;await navigator.clipboard.writeText(text);const old=btn.textContent;btn.textContent='Copiado';setTimeout(()=>btn.textContent=old,1000);}));
+const links=[...document.querySelectorAll('.navgroup a')];const sections=links.map(a=>document.querySelector(a.getAttribute('href'))).filter(Boolean);const obs=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting){links.forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+e.target.id));}})},{rootMargin:'-20% 0px -68% 0px'});sections.forEach(s=>obs.observe(s));
+</script></body></html>

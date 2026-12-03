@@ -1,0 +1,7 @@
+torch
+matplotlib
+fastapi
+uvicorn
+pydantic
+mlflow
+dvc

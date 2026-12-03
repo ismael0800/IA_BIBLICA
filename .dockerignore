@@ -1,0 +1,13 @@
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.git/
+.gitignore
+mlruns/
+mlartifacts/
+mlflow.db
+dados/
+*.zip
+.DS_Store

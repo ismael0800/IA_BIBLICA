@@ -1,0 +1,70 @@
+schema: '2.0'
+stages:
+  preparar:
+    cmd: python baixar_dados.py
+    deps:
+    - path: baixar_dados.py
+      hash: md5
+      md5: 359abfd6360d05a5db21c2c9fc913e5c
+      size: 8605
+    - path: dados/letras-txt.zip
+      hash: md5
+      md5: 7bb913b4bfeb114a5afba12744788788
+      size: 92534768
+    outs:
+    - path: dados/acervo_cristao_completo.txt
+      hash: md5
+      md5: 46b80f763e484e2be558de54d081d18e
+      size: 3645722
+  baseline:
+    cmd: python baseline.py
+    deps:
+    - path: baseline.py
+      hash: md5
+      md5: 18eb83cba146f4a6dbc7fa5cc15159e5
+      size: 4129
+    - path: dados/acervo_cristao_completo.txt
+      hash: md5
+      md5: 46b80f763e484e2be558de54d081d18e
+      size: 3645722
+    - path: tokenizador.py
+      hash: md5
+      md5: 2d2adc07d7fbe2d328745ab4186a0220
+      size: 2678
+    outs:
+    - path: models/metricas_baseline.json
+      hash: md5
+      md5: b27e9d3584994ac6cfd1813dcf8871a4
+      size: 341
+  treinar:
+    cmd: python treinar.py
+    deps:
+    - path: dados/acervo_cristao_completo.txt
+      hash: md5
+      md5: 46b80f763e484e2be558de54d081d18e
+      size: 3645722
+    - path: modelo.py
+      hash: md5
+      md5: 0c57b4790caafbbea2fe0ec998427faa
+      size: 12336
+    - path: tokenizador.py
+      hash: md5
+      md5: 2d2adc07d7fbe2d328745ab4186a0220
+      size: 2678
+    - path: treinar.py
+      hash: md5
+      md5: 970ec17ef87f34d7f09d9921b63457a1
+      size: 11288
+    outs:
+    - path: graficos/curva_loss.png
+      hash: md5
+      md5: c5921b6a83cf48e4ed25c90ecac4bb43
+      size: 57619
+    - path: models/metricas_treino.json
+      hash: md5
+      md5: f2e4454ef4c2ff5fa2676c9ce8f09861
+      size: 2219
+    - path: models/minigpt_biblico.pt
+      hash: md5
+      md5: 3fb112c58d6a7a34344b9a2742324066
+      size: 13027447

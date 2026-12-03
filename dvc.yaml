@@ -1,0 +1,31 @@
+stages:
+  preparar:
+    cmd: python baixar_dados.py
+    deps:
+      - baixar_dados.py
+      - dados/letras-txt.zip
+    outs:
+      - dados/acervo_cristao_completo.txt
+  baseline:
+    cmd: python baseline.py
+    deps:
+      - baseline.py
+      - tokenizador.py
+      - dados/acervo_cristao_completo.txt
+    metrics:
+      - models/metricas_baseline.json:
+          cache: false
+  treinar:
+    cmd: python treinar.py
+    deps:
+      - treinar.py
+      - modelo.py
+      - tokenizador.py
+      - dados/acervo_cristao_completo.txt
+    outs:
+      - models/minigpt_biblico.pt
+      - graficos/curva_loss.png:
+          cache: false
+    metrics:
+      - models/metricas_treino.json:
+          cache: false
